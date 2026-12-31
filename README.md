@@ -18,17 +18,29 @@
   <sup>*</sup>Corresponding author
 </p>
 
-**[Quickstart](#quickstart)　·　[Results](#results)　·　[Interactive demo](#interactive-demo)　·　[Citation](#citation)　·　[Apache 2.0](LICENSE)**
-
+<p>
+<a href="docs/"><img src="assets/nav/project.svg" alt="Project page" height="38"></a>
+&nbsp;
+<a href="https://huggingface.co/ANONTOKYOInc/UniFlow-IAD"><img src="assets/nav/model.svg" alt="Weights" height="38"></a>
+&nbsp;
+<a href="https://huggingface.co/datasets/ANONTOKYOInc/UniFlow-IAD-Data"><img src="assets/nav/data.svg" alt="Dataset" height="38"></a>
+&nbsp;
+<a href="#quickstart"><img src="assets/nav/start.svg" alt="Quickstart" height="38"></a>
+&nbsp;
+<a href="#citation"><img src="assets/nav/cite.svg" alt="Cite" height="38"></a>
+</p>
 </div>
-
-<p align="center"><a href="https://chihaya-anon-chan.github.io/UniFlow-IAD/">Project page</a> · <a href="https://huggingface.co/ANONTOKYOInc/UniFlow-IAD">Model weights</a> · <a href="https://huggingface.co/datasets/ANONTOKYOInc/UniFlow-IAD-Data">Training data &amp; benchmark</a></p>
 
 [![Figure 1. Multi-turn inspection, visual grounding, selective repair, defect synthesis and pixel detection](assets/teaser.png)](assets/teaser.png)
 
 **One checkpoint, three decisions.** Remove the stain, add a defect on request, or leave the image untouched when a reflection looks like a scratch. The bottom row shows how the model localizes a defect before editing. [View the full figure](assets/teaser.png).
 
+<details>
+<summary>Explore the full qualitative galleries</summary>
+
 [Multi-turn cases](docs/static/images/gallery_interact.png) · [12-material synthesis comparison](docs/static/images/gallery_extra_gen.png) · [Selective repairs](docs/static/images/gallery_repair_seam.png) · [Grounding and QA](docs/static/images/gallery_understanding.png)
+
+</details>
 
 ## Results
 
