@@ -1,6 +1,8 @@
 <div align="center">
 
-<h1>UniFlow-IAD: A Unified Multimodal Model for Industrial Anomaly Detection, Grounding, and Generation</h1>
+<img src="assets/uniflow.svg" width="100%" alt="UniFlow-IAD — Detect, ground and edit defects with one model."/>
+
+### A Unified Multimodal Model for Industrial Anomaly Detection, Grounding, and Generation
 
 <p>
   <strong>Haoyu Zheng</strong><sup>1</sup> &nbsp;&middot;&nbsp;
@@ -16,54 +18,30 @@
   <sup>*</sup>Corresponding author
 </p>
 
-<p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2F6E4E?style=for-the-badge" alt="License: Apache 2.0"/></a>
-</p>
-
-<p>
-  <em>One unified pixel-flow MoT model for industrial anomaly detection, pixel segmentation, diagnostic QA, visual grounding, target-free defect synthesis, and controllable multi-turn editing.</em>
-</p>
-
-<img src="assets/teaser.png" alt="UniFlow-IAD Teaser" width="96%"/>
+**[Quickstart](#quickstart)　·　[Results](#results)　·　[Interactive demo](#interactive-demo)　·　[Citation](#citation)　·　[Apache 2.0](LICENSE)**
 
 </div>
 
-[Project page source](docs/) · Open `docs/index.html` locally to explore the interactive figures. Paper, weights and dataset links are pending.
+A scratch interrupts the grain of a wooden surface. How should the grain continue? UniFlow-IAD compares what its generator would **repair** with what it would **preserve**. The difference localizes defects before any pixels change.
 
-Optional VLM evaluation and synthesis require `IAD_VLM_URL` and `IAD_VLM_MODEL`. Use a trusted Messages API endpoint that handles authentication. Only submit images you are authorized to share.
+| Detect · bottle | Repair · wood | Synthesize · metal nut | Repair · hazelnut |
+|:---:|:---:|:---:|:---:|
+| ![detect_bottle before](docs/static/images/interactive/slider_detect_bottle_before.png) | ![repair_wood before](docs/static/images/interactive/slider_repair_wood_before.png) | ![synth_metalnut before](docs/static/images/interactive/slider_synth_metalnut_before.png) | ![repair_hazelnut before](docs/static/images/interactive/slider_repair_hazelnut_before.png) |
+| ![detect_bottle after](docs/static/images/interactive/slider_detect_bottle_after.png) | ![repair_wood after](docs/static/images/interactive/slider_repair_wood_after.png) | ![synth_metalnut after](docs/static/images/interactive/slider_synth_metalnut_after.png) | ![repair_hazelnut after](docs/static/images/interactive/slider_repair_hazelnut_after.png) |
 
----
+*Top row: input images. Bottom row: the anomaly map, two localized repairs and a synthesized defect.*
 
-## Highlights
+## Results
 
-> **Core Insight:** *Generation captures normal and defective appearance in pixels; understanding diagnoses logical faults, localizes targets, and controls interactive edits.*
+| Detection | Grounding | Interactive routing | False edits |
+|:---:|:---:|:---:|:---:|
+| **79.48%** | **32.96%** | **94.33%** | **0 / 224** |
+| Macro I-AUROC, no external encoder | MMAD-BBox at IoU 0.5 | IAD-InteractBench-600 | No-edit requests |
 
-- **One Merged Model, Zero Target-Domain Training Images:** Adapts `SenseNova-U1.5-8B-MoT` with a single merged LoRA adapter ($r{=}128, \alpha{=}256$; 1,176 matrices, 4.62% of inner MoT weights) trained strictly on **184 public source categories** (`Real-IAD` + `Real-IAD_Variety`), verified with **0 confirmed duplicates** across 350k source vs. 27.6k held-out target images (`audits/zero_leakage_certificate_all5_mmad.json`).
-- **Counterfactual Generative Flow (CGF) as a Pre-Edit Anomaly Sensor:** Contrasting repair and preserve velocities under identical noisy states and matched normal references turns the rectified-flow generator into a pixel anomaly detector. Combining native CGF ($G_{\text{cal}}$) with understanding log-odds ($U$) reaches **79.48% encoder-free 4-suite I-AUROC** across 38 target categories (surpassing `AnomalyDINO` and `MuSc`), and **82.28% I-AUROC / 36.20% P-AP** when fused with frozen `DINOv2-L`.
-- **Fast Target-Free Synthesis & Selective Multi-Defect Repair:** Localized 20-step Euler ODEs with 4-px cosine feathering lead all target-free baselines on MVTec U-13 (**68.75% P-AUC, 25.36% P-AP, 53.38% PRO@30, 83.37% I-AUC**; **44.9x faster** than `AnomalyAny`) and VisA All-12 (**14.38% P-AP, 75.08% I-AUC**), while autonomous box-guided repair achieves **+11.24 pp** target suppression over shifted placebos ($p = 5.6\text{e-}9$) with **97.25%** non-target retention.
-- **Anchored Two-Stage Integer-Epoch Adaptation:** Stage 1 (`1.0 ep` joint SFT) followed by Stage 2 (`1.0 ep` anchored understanding SFT with KL + shared-KV + option-swap regularization and all **588/588** generation LoRA tensors bit-identically frozen, $\max|\Delta_{\text{gen}}|{=}0$) tops `MMAD-BBox` (**32.96% ACC@0.5, 47.99% ACC@0.3**), preserves `MMAD-MCQ 4K` (**77.12%**), and ties 13B modular pipelines on `IAD-InteractBench-600` (**94.33% routing**) with **0/224 false edits** and **35.26 dB** background PSNR.
+The same Stage-2 weights serve every task. Adding a frozen DINOv2-L encoder raises detection to **82.28%** macro I-AUROC.
 
----
-
-## Method Overview
-
-<div align="center">
-  <img src="assets/architecture.png" alt="UniFlow-IAD Architecture and Two-Stage Training" width="96%"/>
-</div>
-
-**UniFlow-IAD** couples an understanding expert (**Und**) and a rectified-flow pixel generator (**Gen**) inside a single Mixture-of-Transformers (`SenseNova-U1.5-8B-MoT`) via shared KV prefixes:
-
-1. **Symmetric Matched-Reference CGF (Detection & Segmentation):** Evaluates paired repair ($C_{\text{rep}}$) and preserve ($C_{\text{keep}}$) velocities on the *same* noisy latent $(z_t, t, \varepsilon)$ and *identical* normal reference bank $R$ across $t \in \{0.25, 0.45, 0.65\}$ ($2$ shared noise draws each), producing pixel map $A(u) = \mathbb{E}_{t,\varepsilon}[\|d(:, u)\|_2]$ (source-calibrated to $G_{\text{cal}}$) paired with reference-conditioned understanding log-odds ($U$).
-2. **Understanding-Controlled Localized ODEs (Grounding, Synthesis & Editing):** Without external detectors, **Und** predicts normalized boxes, answers diagnostic questions, and dispatches actions gated jointly by `[ACTION: NONE|REPAIR|INJECT]` and the native `<img>` token. Valid edit triggers run a 20-step Euler ODE with 4-px raised-cosine feathering and exterior projection.
-3. **Two-Stage Integer-Epoch Source Post-Training:**
-   - **Stage 1 (`1.0 ep`, 1,000 steps):** Joint LoRA training (`400` Und steps × batch `64` = 25,600 trajectories interleaved with `400` repair/preserve + `200` injection flow steps × batch `48`) with exterior preservation ($\mathcal{L}_{\text{idem}}$), paired in-mask supervision ($\mathcal{L}_{\text{pair}}$), $\lambda_{\text{bg}}{=}2.0$, and bounded KV gradient scaling.
-   - **Stage 2 (`1.0 ep`, 300 steps):** Anchored **Und** refinement (19,200 curated rows, `300 × 64`) with all 588 **Gen** LoRA tensors frozen ($\max|\Delta_{\text{gen}}|{=}0$), asymmetric LRs ($\text{lr}_A{=}1.5\text{e-}6, \text{lr}_B{=}9.0\text{e-}6$), KL anchoring ($\lambda_{\text{KL}}{=}1.40$), shared-KV regularization ($\lambda_{\text{KV}}{=}0.25$), and option-swap consistency ($\lambda_{\text{swap}}{=}0.25$).
-
----
-
-## Main Results
-
-All UniFlow-IAD numbers below come from **one unified Stage-2 model** (no task-specific adapters or weight switching).
+<details>
+<summary><strong>Detection and segmentation across four suites</strong></summary>
 
 ### 1. Four-Suite Anomaly Detection & Pixel Segmentation (38 Categories, 8,442 Images)
 
@@ -84,7 +62,11 @@ Evaluated across `MVTec-AD`, `VisA`, `MVTec-LOCO`, and `GoodsAD` (3-seed 4-shot 
 | **UniFlow-IAD (+DINOv2-L + CGF)** | MoT Gen + DINOv2-L | 4-shot | 81.18 | 90.39 | **81.50** | **36.20** | **39.97** | 869.3 |
 | **UniFlow-IAD (+DINOv2-L + CGF + Und)** | MoT + DINOv2-L *(gated+U)* | 4-shot | **82.28** | 90.40 | 81.49 | 36.03 | 39.86 | 987.9 |
 
----
+
+</details>
+
+<details>
+<summary><strong>Target-free defect synthesis</strong></summary>
 
 ### 2. Target-Free Defect Synthesis (MVTec U-13, 519 Test IDs, 5-Seed `ResNet18-UNet`)
 
@@ -110,7 +92,11 @@ Evaluated across `MVTec-AD`, `VisA`, `MVTec-LOCO`, and `GoodsAD` (3-seed 4-shot 
 
 > On **VisA All-12** (480 aligned test IDs, `manifests/synth_split_178a2eb_visa_all12_480.json`), feathered UniFlow-IAD (post-hoc) leads *all* methods (including in-domain `Anomagic`) on **P-AP (14.38%)** and **I-AUC (75.08%)**, while in-ODE projection leads target-free **P-AUC (66.06%)** and **PRO@30 (46.51%)**.
 
----
+
+</details>
+
+<details>
+<summary><strong>Grounding, visual QA and interactive editing</strong></summary>
 
 ### 3. Held-Out Grounding (`MMAD-BBox`), Visual QA (`MMAD-MCQ 4K`), & Interactive Editing (`IAD-InteractBench-600`)
 
@@ -124,7 +110,11 @@ Evaluated across `MVTec-AD`, `VisA`, `MVTec-LOCO`, and `GoodsAD` (3-seed 4-shot 
 | `UniFlow-IAD (Stage 1, 1.0 ep)` | Unified UMM (8B) | 25.09 | 25.97 | 36.72 | 76.48 | 89.50 | 1/224 | 171/188 | 86.4 | — |
 | **UniFlow-IAD (Stage 2, Ours)** | **Unified UMM (8B)** | 33.13 | **32.96** | **47.99** | 77.12 | **94.33** | **0/224** | 170/188 | 95.56 | **35.26 dB** |
 
----
+
+</details>
+
+<details>
+<summary><strong>Qualitative examples and controlled experiments</strong></summary>
 
 ### Qualitative Showcase & Mechanism Analyses
 
@@ -159,7 +149,34 @@ Evaluated across `MVTec-AD`, `VisA`, `MVTec-LOCO`, and `GoodsAD` (3-seed 4-shot 
 
 </details>
 
----
+
+</details>
+
+<details>
+<summary><strong>Architecture and two-stage training</strong></summary>
+
+## Method Overview
+
+<div align="center">
+  <img src="assets/architecture.png" alt="UniFlow-IAD Architecture and Two-Stage Training" width="96%"/>
+</div>
+
+**UniFlow-IAD** couples an understanding expert (**Und**) and a rectified-flow pixel generator (**Gen**) inside a single Mixture-of-Transformers (`SenseNova-U1.5-8B-MoT`) via shared KV prefixes:
+
+1. **Symmetric Matched-Reference CGF (Detection & Segmentation):** Evaluates paired repair ($C_{\text{rep}}$) and preserve ($C_{\text{keep}}$) velocities on the *same* noisy latent $(z_t, t, \varepsilon)$ and *identical* normal reference bank $R$ across $t \in \{0.25, 0.45, 0.65\}$ ($2$ shared noise draws each), producing pixel map $A(u) = \mathbb{E}_{t,\varepsilon}[\|d(:, u)\|_2]$ (source-calibrated to $G_{\text{cal}}$) paired with reference-conditioned understanding log-odds ($U$).
+2. **Understanding-Controlled Localized ODEs (Grounding, Synthesis & Editing):** Without external detectors, **Und** predicts normalized boxes, answers diagnostic questions, and dispatches actions gated jointly by `[ACTION: NONE|REPAIR|INJECT]` and the native `<img>` token. Valid edit triggers run a 20-step Euler ODE with 4-px raised-cosine feathering and exterior projection.
+3. **Two-Stage Integer-Epoch Source Post-Training:**
+   - **Stage 1 (`1.0 ep`, 1,000 steps):** Joint LoRA training (`400` Und steps × batch `64` = 25,600 trajectories interleaved with `400` repair/preserve + `200` injection flow steps × batch `48`) with exterior preservation ($\mathcal{L}_{\text{idem}}$), paired in-mask supervision ($\mathcal{L}_{\text{pair}}$), $\lambda_{\text{bg}}{=}2.0$, and bounded KV gradient scaling.
+   - **Stage 2 (`1.0 ep`, 300 steps):** Anchored **Und** refinement (19,200 curated rows, `300 × 64`) with all 588 **Gen** LoRA tensors frozen ($\max|\Delta_{\text{gen}}|{=}0$), asymmetric LRs ($\text{lr}_A{=}1.5\text{e-}6, \text{lr}_B{=}9.0\text{e-}6$), KL anchoring ($\lambda_{\text{KL}}{=}1.40$), shared-KV regularization ($\lambda_{\text{KV}}{=}0.25$), and option-swap consistency ($\lambda_{\text{swap}}{=}0.25$).
+
+
+</details>
+
+## Interactive demo
+
+Open [docs/index.html](docs/index.html) locally after cloning. Drag the comparison slider across each sample or try the inspection simulator. The demo uses precomputed examples and runs without a GPU.
+
+**Release status** · Code and evaluation manifests are included. Paper, adapter weights and training data links are pending.
 
 ## Quickstart
 
@@ -177,6 +194,8 @@ Run the offline unit test suite to verify your local environment:
 PYTHONPATH=. pytest tests/
 ```
 
+Optional VLM evaluation and synthesis use `IAD_VLM_URL` and `IAD_VLM_MODEL`. Configure a trusted Messages API endpoint that handles authentication before submitting images.
+
 ### 2. External Base Models & Public Datasets
 
 Download the third-party base models and public benchmarks separately under `models/` and `data/datasets/` (or override paths via environment variables):
@@ -186,7 +205,7 @@ Download the third-party base models and public benchmarks separately under `mod
 - **Source Training Datasets (184 categories, zero target images):** `Real-IAD` and `Real-IAD_Variety` (`data/datasets/Real-IAD`, `data/datasets/Real-IAD_Variety`)
 - **Held-Out Evaluation Datasets:** `MMAD` (`MVTec-AD`, `VisA`, `MVTec-LOCO`, `GoodsAD`, `DS-MVTec` under `data/datasets/MMAD`)
 
-### 3. Download Released Weights & Verify SHA-256
+### 3. Model weights and verification
 
 Download the merged **Stage-2 BF16 LoRA adapter** (`checkpoints/uniflow_iad_stage2_lora/`, 1,176 tensors, 814.7M params) and the source-fitted **FP32 CGF calibrator** (`checkpoints/cgf_calibrator/calibrator.pt`) from Hugging Face when available, then verify integrity:
 
