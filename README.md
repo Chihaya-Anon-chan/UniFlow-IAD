@@ -22,14 +22,13 @@
 
 </div>
 
-A scratch interrupts the grain of a wooden surface. How should the grain continue? UniFlow-IAD compares what its generator would **repair** with what it would **preserve**. The difference localizes defects before any pixels change.
+<p align="center"><a href="https://chihaya-anon-chan.github.io/UniFlow-IAD/">Project page</a> · <a href="https://huggingface.co/ANONTOKYOInc/UniFlow-IAD">Model weights</a> · <a href="https://huggingface.co/datasets/ANONTOKYOInc/UniFlow-IAD-Data">Training data &amp; benchmark</a></p>
 
-| Detect · bottle | Repair · wood | Synthesize · metal nut | Repair · hazelnut |
-|:---:|:---:|:---:|:---:|
-| ![detect_bottle before](docs/static/images/interactive/slider_detect_bottle_before.png) | ![repair_wood before](docs/static/images/interactive/slider_repair_wood_before.png) | ![synth_metalnut before](docs/static/images/interactive/slider_synth_metalnut_before.png) | ![repair_hazelnut before](docs/static/images/interactive/slider_repair_hazelnut_before.png) |
-| ![detect_bottle after](docs/static/images/interactive/slider_detect_bottle_after.png) | ![repair_wood after](docs/static/images/interactive/slider_repair_wood_after.png) | ![synth_metalnut after](docs/static/images/interactive/slider_synth_metalnut_after.png) | ![repair_hazelnut after](docs/static/images/interactive/slider_repair_hazelnut_after.png) |
+[![Figure 1. Multi-turn inspection, visual grounding, selective repair, defect synthesis and pixel detection](assets/teaser.png)](assets/teaser.png)
 
-*Top row: input images. Bottom row: the anomaly map, two localized repairs and a synthesized defect.*
+**One checkpoint, three decisions.** Remove the stain, add a defect on request, or leave the image untouched when a reflection looks like a scratch. The bottom row shows how the model localizes a defect before editing. [View the full figure](assets/teaser.png).
+
+[Multi-turn cases](docs/static/images/gallery_interact.png) · [12-material synthesis comparison](docs/static/images/gallery_extra_gen.png) · [Selective repairs](docs/static/images/gallery_repair_seam.png) · [Grounding and QA](docs/static/images/gallery_understanding.png)
 
 ## Results
 
@@ -176,7 +175,6 @@ Evaluated across `MVTec-AD`, `VisA`, `MVTec-LOCO`, and `GoodsAD` (3-seed 4-shot 
 
 Open [docs/index.html](docs/index.html) locally after cloning. Drag the comparison slider across each sample or try the inspection simulator. The demo uses precomputed examples and runs without a GPU.
 
-**Release status** · Code and evaluation manifests are included. Paper, adapter weights and training data links are pending.
 
 ## Quickstart
 
@@ -207,10 +205,10 @@ Download the third-party base models and public benchmarks separately under `mod
 
 ### 3. Model weights and verification
 
-Download the merged **Stage-2 BF16 LoRA adapter** (`checkpoints/uniflow_iad_stage2_lora/`, 1,176 tensors, 814.7M params) and the source-fitted **FP32 CGF calibrator** (`checkpoints/cgf_calibrator/calibrator.pt`) from Hugging Face when available, then verify integrity:
+Download the merged **Stage-2 BF16 LoRA adapter** (`checkpoints/uniflow_iad_stage2_lora/`, 1,176 tensors, 814.7M params) and the source-fitted **FP32 CGF calibrator** (`checkpoints/cgf_calibrator/calibrator.pt`) from [Hugging Face](https://huggingface.co/ANONTOKYOInc/UniFlow-IAD), then verify integrity:
 
 ```bash
-huggingface-cli download "${HF_MODEL_REPO_ID:?Set the model repository ID first}" --local-dir checkpoints
+hf download ANONTOKYOInc/UniFlow-IAD --local-dir checkpoints
 (cd checkpoints && sha256sum -c SHA256SUMS.txt)
 ```
 
@@ -235,9 +233,15 @@ BENCH=all NUM_GPUS=8 bash scripts/eval_all.sh
 
 ### 5. Two-Stage Training Reproduction (Source-Only, 184 Categories)
 
-Download the source-only training trajectories from the forthcoming dataset release into `data/`, regenerate the deterministic relational-kit scenes from public `Real-IAD` + `Real-IAD_Variety`, and run the two integer-epoch stages:
+Download the source-only training trajectories from [Hugging Face Datasets](https://huggingface.co/datasets/ANONTOKYOInc/UniFlow-IAD-Data) into `data/`, regenerate the deterministic relational-kit scenes from public `Real-IAD` + `Real-IAD_Variety`, and run the two integer-epoch stages:
 
 ```bash
+hf download ANONTOKYOInc/UniFlow-IAD-Data --repo-type dataset --local-dir work/hf-data
+(cd work/hf-data && sha256sum -c SHA256SUMS.txt)
+mkdir -p data
+gzip -dc work/hf-data/data/stage1_train_25600.jsonl.gz > data/stage1_sft_25600.jsonl
+gzip -dc work/hf-data/data/stage2_train_19200.jsonl.gz > data/stage2_anchored_19200.jsonl
+
 # Step 0: Regenerate deterministic relational scene assets (1,600 train + 150 dev)
 DATA_ROOT=data/datasets IMAGE_ROOT=work bash scripts/prepare_relational_assets.sh
 
