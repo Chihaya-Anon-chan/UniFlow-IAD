@@ -202,27 +202,27 @@
      6. INSTRUMENT 01: Interactive Before / After Drag Slider
      ======================================================================== */
   const BA_CASES = {
-    wood_repair: {
-      before: "static/images/interactive/slider_repair_wood_before.png",
-      after: "static/images/interactive/slider_repair_wood_after.png",
-      leftLabel: "Before: Multi-Defect Input",
-      rightLabel: "After: Selective Repair",
-      kicker: "MVTec-AD / wood · Multi-Defect (K = 5)",
-      title: "One scratch removed, softer grain",
-      desc: "Only the first predicted box is edited. The four other marks remain by design. Inside the box, the grain looks smoother than the surrounding wood.",
-      detail: ["Repair", 4, 0, 23],
-      defaultPos: 35,
+    macaroni1_repair: {
+      before: "static/images/interactive/slider_repair_macaroni1_before.png",
+      after: "static/images/interactive/slider_repair_macaroni1_after.png",
+      leftLabel: "Input",
+      rightLabel: "Repair",
+      kicker: "VisA / macaroni1 · Predicted box",
+      title: "Repair the upper-right piece",
+      desc: "The model edits only its first predicted box. The chip in the upper-right piece is filled in, while the mark on the upper-left piece remains visible.",
+      detail: ["Repair", 2.5, 42, 10],
+      defaultPos: 44,
     },
-    metalnut_synth: {
-      before: "static/images/interactive/slider_synth_metalnut_before.png",
-      after: "static/images/interactive/slider_synth_metalnut_after.png",
-      leftLabel: "Before: Normal Metal Nut",
-      rightLabel: "After: Feathered In-ODE Defect",
-      kicker: "MVTec-AD / metal_nut · Target-Free Synthesis",
-      title: "Overly bright synthetic spots",
-      desc: "The four spots stand out sharply against the metal. Their similar brightness and pale interiors make them look painted on.",
-      detail: ["Synthesis", 1, 0, 0],
-      defaultPos: 50,
+    pipe_fryum_synth: {
+      before: "static/images/interactive/slider_synth_pipe_fryum_before.png",
+      after: "static/images/interactive/slider_synth_pipe_fryum_after.png",
+      leftLabel: "Input",
+      rightLabel: "Synthesis",
+      kicker: "VisA / pipe_fryum · Mask-guided synthesis",
+      title: "Add a fine diagonal crack",
+      desc: "A narrow crack appears on the right side of the snack. Compare the light and dark edges of the opening with the grain of the surrounding surface.",
+      detail: ["Synthesis", 2.1, 28, 28],
+      defaultPos: 45,
     },
     bottle_detect: {
       before: "static/images/interactive/slider_detect_bottle_before.png",
@@ -235,16 +235,16 @@
       detail: ["Anomaly map", 1, 0, 0],
       defaultPos: 50,
     },
-    hazelnut_repair: {
-      before: "static/images/interactive/slider_repair_hazelnut_before.png",
-      after: "static/images/interactive/slider_repair_hazelnut_after.png",
-      leftLabel: "Before: Cracked Shell",
-      rightLabel: "After: Localized Box Repair",
-      kicker: "MVTec-AD / hazelnut · Multi-Defect (K = 4)",
-      title: "Visible patch after repair",
-      desc: "The crack disappears, but a smooth patch interrupts the shell texture. Its straight left edge is especially visible near the base.",
-      detail: ["Repair", 2, 8, 13],
-      defaultPos: 64,
+    cashew_repair: {
+      before: "static/images/interactive/slider_repair_cashew_before.png",
+      after: "static/images/interactive/slider_repair_cashew_after.png",
+      leftLabel: "Input",
+      rightLabel: "Repair",
+      kicker: "VisA / cashew · Predicted box",
+      title: "Remove a brown spot",
+      desc: "The brown spot near the lower-left edge disappears. The curved outline is preserved, though the repaired area looks slightly smoother up close.",
+      detail: ["Repair", 2.5, 22, 43],
+      defaultPos: 28,
     },
   };
 
@@ -285,6 +285,8 @@
       btn.classList.toggle("active", match);
       btn.setAttribute("aria-selected", match ? "true" : "false");
     });
+    baImgBefore.alt = cfg.kicker + " input";
+    baImgAfter.alt = cfg.kicker + " output";
     if (baImgBefore) baImgBefore.src = cfg.before;
     if (baImgAfter) baImgAfter.src = cfg.after;
     if (baLabelLeft) baLabelLeft.textContent = cfg.leftLabel;

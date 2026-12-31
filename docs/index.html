@@ -239,7 +239,7 @@
           <div class="section-kicker">Obsidian Interactive Studio</div>
           <h2 class="section-title">Inspect Pixel-Aligned Edits, Dual-Gate Safety &amp; Operating Modes Live</h2>
           <p class="section-desc">
-            Every visualization below renders real held-out images and verified evaluation telemetry produced by the exact same unified <strong>UniFlow-IAD</strong> model (zero target-domain training).
+            Explore how a single <strong>UniFlow-IAD</strong> checkpoint detects defects, edits selected regions and responds to follow-up instructions.
           </p>
         </div>
 
@@ -250,14 +250,14 @@
           <div class="studio-module-head">
             <div>
               <div class="studio-module-num">Instrument 01 &middot; Pixel-Aligned Visual Comparison</div>
-              <h3 class="studio-module-title">Detection and editing limits</h3>
-              <p class="studio-module-sub">Compare the same region side by side, or drag the divider to inspect the full image.</p>
+              <h3 class="studio-module-title">Inspection on held-out products</h3>
+              <p class="studio-module-sub">UniFlow-IAD was post-trained on 184 source categories without images from VisA or MVTec-AD. Drag the divider to compare each pair.</p>
             </div>
             <div class="studio-pills" role="tablist" aria-label="Before and after real case selector">
               <button class="studio-pill ba-case-btn active" type="button" role="tab" aria-selected="true" data-ba-case="bottle_detect">Bottle · Detection</button>
-              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="wood_repair">Wood · Selectivity</button>
-              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="metalnut_synth">Metal nut · Contrast</button>
-              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="hazelnut_repair">Hazelnut · Texture</button>
+              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="macaroni1_repair">Macaroni · Selective repair</button>
+              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="pipe_fryum_synth">Pipe fryum · Synthesis</button>
+              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="cashew_repair">Cashew · Spot repair</button>
             </div>
           </div>
 
