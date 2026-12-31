@@ -19,7 +19,7 @@
 </p>
 
 <p>
-<a href="docs/"><img src="assets/nav/project.svg" alt="Project page" height="38"></a>
+<a href="https://chihaya-anon-chan.github.io/UniFlow-IAD/"><img src="assets/nav/project.svg" alt="Project page" height="38"></a>
 &nbsp;
 <a href="https://huggingface.co/ANONTOKYOInc/UniFlow-IAD"><img src="assets/nav/model.svg" alt="Weights" height="38"></a>
 &nbsp;
@@ -316,4 +316,5 @@ If you find **UniFlow-IAD** useful in your research, please consider citing:
 
 - Code, self-built evaluation benchmarks/manifests, and released adapter weights are licensed under the **Apache License 2.0** (see [`LICENSE`](LICENSE)).
 - Third-party pretrained models (`SenseNova-U1.5-8B-MoT`, `DINOv2-L`) and public datasets (`Real-IAD`, `Real-IAD_Variety`, `MMAD`, `MVTec-AD`, `VisA`, `MVTec-LOCO`, `GoodsAD`) remain subject to their respective upstream licenses.
+- The Apache license excludes third-party images. Figures and demos show crops, overlays and model edits from [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) (MVTec Software GmbH, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)) and [VisA](https://registry.opendata.aws/visa/) (Amazon, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). MVTec AD adaptations are shared under CC BY-NC-SA 4.0.
 - We thank the authors of `SenseNova-U1`, `Real-IAD`, `MMAD`, and `DINOv2` for making their models and benchmarks publicly available.
