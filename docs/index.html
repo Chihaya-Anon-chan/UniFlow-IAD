@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniFlow-IAD: A Unified Multimodal Model for Industrial Anomaly Detection, Grounding, and Generation</title>
+  <meta name="description" content="UniFlow-IAD unifies industrial anomaly detection, pixel localization, logical diagnosis, target-free defect synthesis, and interactive localized editing within a single 8B Mixture-of-Transformers pixel-flow model." />
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg" />
+
+  <!-- Instant saved-theme application before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("uniflow_theme");
+        if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Optional Google Fonts (graceful offline fallback to crisp system typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+  <!-- Reading Progress Hairline -->
+  <div class="reading-progress" aria-hidden="true">
+    <div id="reading-progress-fill" class="reading-progress-fill"></div>
+  </div>
+
+  <!-- ======================================================================
+       Glassmorphic Floating Navigation + Sliding Active Pill + Theme Toggle
+       ====================================================================== -->
+  <header id="site-nav" class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <img src="static/images/favicon.svg" alt="" class="nav-brand-mark" width="26" height="26" />
+        <span>UniFlow-IAD</span>
+      </a>
+
+      <div class="nav-right">
+        <nav id="nav-links" class="nav-links" aria-label="Primary navigation">
+          <div id="nav-pill" class="nav-pill" aria-hidden="true"></div>
+          <a href="#overview" class="nav-link active">Overview</a>
+          <a href="#studio" class="nav-link">Interactive Studio</a>
+          <a href="#method" class="nav-link">Method</a>
+          <a href="#results" class="nav-link">Results</a>
+          <a href="#analysis" class="nav-link">Synergy</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#bibtex" class="nav-link">BibTeX</a>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle Light and Dark theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         Hero Header
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Unified Multimodal Industrial Inspection &middot; One 8B-MoT Pixel-Flow Model</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="brand-accent">UniFlow-IAD</span>: A Unified Multimodal Model for Industrial Anomaly Detection, <span class="editorial-italic">Grounding</span>, and Generation
+        </h1>
+
+        <p class="hero-subtitle">
+          One rectified-flow Mixture-of-Transformers model adapted solely from public source categories, unifying pre-edit counterfactual detection, target-free defect synthesis, visual grounding, and selective multi-turn editing without weight switching.
+        </p>
+
+        <div class="hero-authors">
+          <div class="author-names">Haoyu Zheng, Jiaqi Zhu, Wenqiao Zhang, Juncheng Li, Jun Xiao, Yueting Zhuang</div>
+          <div class="author-affil">Zhejiang University &nbsp;·&nbsp; National University of Singapore</div>
+        </div>
+
+
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary" data-placeholder-link="Paper" data-tooltip="Coming soon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Paper</span>
+            <span class="btn-subtle-tag">PDF</span>
+          </a>
+
+          <a href="#studio" class="btn btn-studio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Interactive Studio</span>
+          </a>
+
+          <a href="https://github.com/Chihaya-Anon-chan/UniFlow-IAD" class="btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Code</span>
+          </a>
+
+          <a href="#" class="btn" data-placeholder-link="Weights" data-tooltip="Coming soon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <span>Weights</span>
+          </a>
+
+          <a href="#" class="btn" data-placeholder-link="Dataset" data-tooltip="Coming soon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span>Dataset</span>
+          </a>
+
+          <a href="#bibtex" class="btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11h-4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.667-1.333 4.333-4 5"/><path d="M19 11h-4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.667-1.333 4.333-4 5"/></svg>
+            <span>BibTeX</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Obsidian Studio Teaser Stage & 4 Animated Headline Metrics
+         ==================================================================== -->
+    <section class="teaser-section" aria-label="System overview and headline metrics">
+      <div class="container">
+        <figure class="obsidian-frame zoomable reveal" data-caption="Figure 1: One unified model for industrial inspection and editing. Top: two-turn IAD-InteractBench dialogues (0/224 false edits) and MMAD visual grounding/QA from separate runs of the same model. Bottom: box-guided selective repair, target-free defect synthesis, and 4-shot pixel anomaly detection (UniFlow-IAD + DINOv2-L heatmap and GT mask).">
+          <div class="teaser-studio-bar">
+            <div class="studio-bar-left">
+              <span class="studio-pulse" aria-hidden="true"></span>
+              <span>Figure 1 &middot; Unified Inspection &amp; Editing Overview</span>
+            </div>
+            <div class="studio-bar-right">
+              <span>1 Unified 8B-MoT Model &middot; Zero Target Training</span>
+              <span class="studio-zoom-chip">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Click to zoom
+              </span>
+            </div>
+          </div>
+
+          <div class="teaser-stage-body">
+            <div class="teaser-img-well">
+              <img src="static/images/teaser.png" alt="UniFlow-IAD Teaser: unified multi-turn inspection, grounding, selective repair, target-free defect synthesis, and 4-shot pixel anomaly detection." />
+            </div>
+          </div>
+
+          <figcaption class="teaser-studio-caption">
+            <strong>One unified model across four industrial workflows.</strong>
+            Top: two-turn <code>IAD-InteractBench</code> dialogues (<code>0/224</code> false edits) and <code>MMAD</code> visual grounding/QA from one model without weight switching.
+            Bottom: box-guided selective repair, target-free defect synthesis, and 4-shot pixel anomaly detection (<code>UniFlow-IAD + DINOv2-L</code> map vs. ground-truth mask).
+          </figcaption>
+        </figure>
+
+        <div class="metrics-strip">
+          <div class="metric-card reveal">
+            <div class="metric-kicker">4-Suite Detection</div>
+            <div class="metric-value">
+              <span class="count-up" data-target="82.28" data-decimals="2">82.28</span><span class="unit">%</span>
+            </div>
+            <div class="metric-sub">
+              Gated I-AUROC (<strong>79.48%</strong> without external encoders) &middot; 38 classes, 8,442 images
+            </div>
+          </div>
+
+          <div class="metric-card steel-accent reveal reveal-delay-1">
+            <div class="metric-kicker">Target-Free Synthesis</div>
+            <div class="metric-value">
+              <span class="count-up" data-target="44.9" data-decimals="1">44.9</span><span class="unit">&times;</span>
+            </div>
+            <div class="metric-sub">
+              Faster than AnomalyAny (1.94s vs. 87.0s) &middot; <strong>25.36%</strong> P-AP, <strong>83.37%</strong> I-AUC on MVTec U-13
+            </div>
+          </div>
+
+          <div class="metric-card reveal reveal-delay-2">
+            <div class="metric-kicker">Grounding &amp; QA</div>
+            <div class="metric-value">
+              <span class="count-up" data-target="32.96" data-decimals="2">32.96</span><span class="unit">%</span>
+            </div>
+            <div class="metric-sub">
+              <code>MMAD-BBox</code> ACC@0.5 (99.8% parse) &middot; <strong>77.12%</strong> <code>MMAD-MCQ 4K</code> preserved
+            </div>
+          </div>
+
+          <div class="metric-card emerald-accent reveal reveal-delay-3">
+            <div class="metric-kicker">Interactive Control</div>
+            <div class="metric-value">
+              <span class="count-up" data-target="0" data-decimals="0">0</span><span class="unit"> / 224</span>
+            </div>
+            <div class="metric-sub">
+              False edits (<strong>94.33%</strong> routing) &middot; <strong>+11.24 pp</strong> selective repair (97.25% retention)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Abstract & Core Narrative (Exact Alignment with 0_abstract.tex)
+         ==================================================================== -->
+    <section id="overview" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <div class="section-kicker">Abstract &amp; Core Principle</div>
+          <h2 class="section-title">Closing the Loop Between Industrial Generation and Understanding</h2>
+        </div>
+
+        <div class="abstract-wrap reveal">
+          <div class="abstract-card">
+            <p class="abstract-text">
+              Industrial anomaly workflows span coupled needs: defect detection and localization, logical diagnosis, scarce-defect synthesis, and interactive localized editing.
+              Existing solutions split these tasks across separate specialists (patch encoders, standalone generators, and vision&ndash;language models), limiting cross-task synergy and often making multi-turn workflows brittle.
+              We present <strong>UniFlow-IAD</strong>, a unified pixel-flow model adapted on <code>SenseNova-U1.5-8B-MoT</code> solely from public source categories.
+              Within one model, contrasting repair and preserve velocities under matched normal references turns the generator into a pre-edit pixel anomaly detector (<em>counterfactual generative flow</em>, CGF), while the understanding branch handles logical diagnosis, localization, and controllable editing via anchored two-stage adaptation.
+              Across four held-out benchmarks, one model reaches <strong>79.48% I-AUROC without external encoders</strong> (with <code>DINOv2-L</code>: <strong>82.28%</strong> gated I-AUROC, <strong>36.20%</strong> additive P-AP) and leads target-free downstream detection on feathered MVTec U-13 (<strong>+8.0 pp P-AP</strong>, <strong>+12.1 pp I-AUC</strong> vs. <code>AnomalyAny</code>).
+              It also tops <code>MMAD-BBox</code> (<strong>32.96%</strong> <code>ACC@0.5</code>), keeps <code>MMAD-MCQ 4K</code> (<strong>77.12%</strong>), attains <strong>0/224 false edits</strong> (94.33% routing), and delivers selective repair (<strong>+11.24 pp</strong> vs. shifted, <strong>97.25%</strong> retention).
+            </p>
+
+            <blockquote class="thesis-callout">
+              <div class="thesis-label">Core Principle</div>
+              <p class="thesis-quote">
+                &ldquo;Generation captures normal and defective appearance in pixels to power synthesis, repair, and pre-edit detection, while understanding diagnoses logical faults, localizes targets, and controls interactive edits.&rdquo;
+              </p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         OBSIDIAN INTERACTIVE STUDIO: 3 Live Research Instruments
+         ==================================================================== -->
+    <section id="studio" class="studio-section" aria-label="Interactive Research Studio">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Obsidian Interactive Studio</div>
+          <h2 class="section-title">Inspect Pixel-Aligned Edits, Dual-Gate Safety &amp; Operating Modes Live</h2>
+          <p class="section-desc">
+            Every visualization below renders real held-out images and verified evaluation telemetry produced by the exact same unified <strong>UniFlow-IAD</strong> model (zero target-domain training).
+          </p>
+        </div>
+
+        <!-- ================================================================
+             STUDIO 1: Interactive Before / After Pixel-Aligned Drag Slider
+             ================================================================ -->
+        <div class="studio-module reveal">
+          <div class="studio-module-head">
+            <div>
+              <div class="studio-module-num">Instrument 01 &middot; Pixel-Aligned Visual Comparison</div>
+              <h3 class="studio-module-title">Interactive Before / After Drag Slider</h3>
+              <p class="studio-module-sub">Drag the copper handle, swipe on touch screens, or use Left/Right arrow keys to compare pixel-registered inputs and outputs.</p>
+            </div>
+            <div class="studio-pills" role="tablist" aria-label="Before and after real case selector">
+              <button class="studio-pill ba-case-btn active" type="button" role="tab" aria-selected="true" data-ba-case="wood_repair">1. Selective Repair (Wood)</button>
+              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="metalnut_synth">2. Target-Free Synthesis</button>
+              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="bottle_detect">3. Pixel Detection Map</button>
+              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="hazelnut_repair">4. Hazelnut Shell Repair</button>
+            </div>
+          </div>
+
+          <div class="ba-layout">
+            <div class="ba-stage-wrap">
+              <div id="ba-viewport" class="ba-viewport" role="slider" tabindex="0" aria-label="Before and After split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52">
+                <img id="ba-img-before" class="ba-img" src="static/images/interactive/slider_repair_wood_before.png" alt="Before image: held-out industrial sample input" />
+                <div id="ba-after-layer" class="ba-after-layer">
+                  <img id="ba-img-after" class="ba-img" src="static/images/interactive/slider_repair_wood_after.png" alt="After image: UniFlow-IAD output" />
+                </div>
+                <span id="ba-label-left" class="ba-badge left">Before: Input</span>
+                <span id="ba-label-right" class="ba-badge right">After: Selective Repair</span>
+                <div id="ba-divider" class="ba-divider"></div>
+                <div id="ba-handle" class="ba-handle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>
+                </div>
+              </div>
+              <div class="ba-hint-row">
+                <span>Split: <strong id="ba-pct-readout" class="tabular">52%</strong></span>
+                <span>Drag handle or press &larr; / &rarr; keys</span>
+              </div>
+            </div>
+
+            <div class="ba-info-panel">
+              <div>
+                <div id="ba-case-kicker" class="ba-case-kicker">MVTec-AD / wood &middot; Multi-Defect (K = 5)</div>
+                <h4 id="ba-case-title" class="ba-case-title">Selective Multi-Defect Repair (Target Box Only)</h4>
+                <p id="ba-case-desc" class="ba-case-desc">
+                  Using only its own first predicted box (no ground-truth mask), UniFlow-IAD executes a 20-step cosine-feathered ODE that cleanly heals the left surface defect while leaving the other four wood defects and surrounding grain pixel-intact.
+                </p>
+              </div>
+
+              <div id="ba-metrics-grid" class="ba-metrics-grid">
+                <div class="ba-stat">
+                  <div class="ba-stat-label">Target Suppression</div>
+                  <div class="ba-stat-val copper">+11.24 pp</div>
+                </div>
+                <div class="ba-stat">
+                  <div class="ba-stat-label">Non-Target Retention</div>
+                  <div class="ba-stat-val emerald">97.25%</div>
+                </div>
+                <div class="ba-stat">
+                  <div class="ba-stat-label">Exterior PSNR</div>
+                  <div class="ba-stat-val steel">51.2 dB</div>
+                </div>
+                <div class="ba-stat">
+                  <div class="ba-stat-label">Box Hit Rate (N=120)</div>
+                  <div class="ba-stat-val">85.0%</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="ba-stat-label" style="margin-bottom: 8px;">Quick Split Presets</div>
+                <div class="ba-quick-presets">
+                  <button class="ba-preset-btn" type="button" data-ba-pos="12">Show After (12%)</button>
+                  <button class="ba-preset-btn" type="button" data-ba-pos="50">Split 50%</button>
+                  <button class="ba-preset-btn" type="button" data-ba-pos="88">Show Before (88%)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STUDIO 2: Multi-Turn Inspection & Dual-Gate Playground
+             ================================================================ -->
+        <div class="studio-module reveal">
+          <div class="studio-module-head">
+            <div>
+              <div class="studio-module-num">Instrument 02 &middot; IAD-InteractBench-600 Simulator</div>
+              <h3 class="studio-module-title">Interactive Multi-Turn Inspection &amp; Dual-Gate Playground</h3>
+              <p class="studio-module-sub">Click any real scenario below or step turn by turn to observe how joint <code>[ACTION:]</code> + <code>&lt;img&gt;</code> gating prevents false edits (0/224).</p>
+            </div>
+            <div class="studio-pills" role="tablist" aria-label="Multi-turn scenario selector">
+              <button class="studio-pill pg-scen-btn active" type="button" role="tab" aria-selected="true" data-pg-scen="diag_repair">A. Diagnose &rarr; Repair</button>
+              <button class="studio-pill pg-scen-btn" type="button" role="tab" aria-selected="false" data-pg-scen="norm_inject">B. Normal &rarr; Inject</button>
+              <button class="studio-pill pg-scen-btn" type="button" role="tab" aria-selected="false" data-pg-scen="adv_glare">C. Adversarial Glare</button>
+              <button class="studio-pill pg-scen-btn" type="button" role="tab" aria-selected="false" data-pg-scen="multi_box">D. Multi-Defect Box</button>
+            </div>
+          </div>
+
+          <div class="pg-layout">
+            <!-- Left Visual Viewport -->
+            <div class="pg-visual-col">
+              <div id="pg-canvas" class="pg-canvas-frame">
+                <img id="pg-img-before" class="pg-img pg-img-before" src="static/images/interactive/play_macaroni_repair_before.png" alt="Inspection part before turn action" />
+                <img id="pg-img-after" class="pg-img pg-img-after" src="static/images/interactive/play_macaroni_repair_after.png" alt="Inspection part after executed action" />
+                <svg id="pg-bbox-svg" class="pg-bbox-overlay" viewBox="0 0 512 408" preserveAspectRatio="none" aria-hidden="true">
+                  <rect id="pg-bbox-rect" class="pg-bbox-rect" x="236" y="254" width="66" height="58" rx="4" />
+                  <rect id="pg-bbox-label-bg" class="pg-bbox-label" x="236" y="232" width="156" height="19" rx="4" />
+                  <text id="pg-bbox-text" class="pg-bbox-text" x="242" y="245">Pred BBox [0.48, 0.65]</text>
+                </svg>
+                <div class="pg-canvas-hud">
+                  <span id="pg-hud-suite">VisA / macaroni &middot; WF-B</span>
+                  <span id="pg-hud-state" class="pg-hud-tag">Turn 1: Visual Inspection</span>
+                </div>
+              </div>
+
+              <div class="pg-visual-meta">
+                <div class="ba-stat">
+                  <div class="ba-stat-label">Canvas State</div>
+                  <div id="pg-meta-canvas" class="ba-stat-val emerald">Original Input (0 px drift)</div>
+                </div>
+                <div class="ba-stat">
+                  <div class="ba-stat-label">Benchmark Fidelity</div>
+                  <div id="pg-meta-metric" class="ba-stat-val copper">35.26 dB BG PSNR</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Dual-Gate Console -->
+            <div class="pg-console-col">
+              <div class="gate-strip" aria-label="Real-time dual execution gate status">
+                <div class="gate-led-box">
+                  <span id="gate-led-action" class="gate-led safe" aria-hidden="true"></span>
+                  <div class="gate-led-label">
+                    <span class="gate-led-kicker">[ACTION:] Tag</span>
+                    <span id="gate-val-action" class="gate-led-val">NONE</span>
+                  </div>
+                </div>
+                <div class="gate-led-box">
+                  <span id="gate-led-img" class="gate-led" aria-hidden="true"></span>
+                  <div class="gate-led-label">
+                    <span class="gate-led-kicker">&lt;img&gt; Token</span>
+                    <span id="gate-val-img" class="gate-led-val">OFF (False)</span>
+                  </div>
+                </div>
+                <div id="gate-status-badge" class="gate-status-badge">HELD (NO EDIT)</div>
+              </div>
+
+              <div id="pg-terminal" class="pg-terminal" aria-live="polite">
+                <!-- Populated dynamically by main.js -->
+              </div>
+
+              <div class="pg-controls">
+                <div class="pg-btn-group">
+                  <button id="pg-btn-run" class="pg-action-btn primary" type="button">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <span>Run Full Scenario</span>
+                  </button>
+                  <button id="pg-btn-step" class="pg-action-btn" type="button">Step Turn</button>
+                  <button id="pg-btn-reset" class="pg-action-btn" type="button">Reset</button>
+                </div>
+                <span class="pg-safety-note">Gate Rule: Edit fires only if [ACTION] &and; &lt;img&gt;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STUDIO 3: Interactive Operating-Point Explorer
+             ================================================================ -->
+        <div class="studio-module reveal">
+          <div class="studio-module-head">
+            <div>
+              <div class="studio-module-num">Instrument 03 &middot; Deployment Trade-Off Telemetry</div>
+              <h3 class="studio-module-title">Interactive Operating-Point Explorer (Same Unified Weights)</h3>
+              <p class="studio-module-sub">Select any inference operating mode to inspect per-suite 4-shot I-AUROC across 38 held-out categories, pixel AP, single-H200 latency, and peak VRAM.</p>
+            </div>
+          </div>
+
+          <div class="op-layout">
+            <div class="op-cards" role="tablist" aria-label="Detection operating modes">
+              <button class="op-card" type="button" role="tab" aria-selected="false" data-op-mode="pure_cgf">
+                <div>
+                  <div class="op-card-name">1. Pure CGF (G<sub>cal</sub>)</div>
+                  <div class="op-card-desc">Standalone MoT generator sensor, zero external encoders</div>
+                </div>
+                <div class="op-card-score">
+                  <div class="op-card-big">71.56%</div>
+                  <div class="op-card-lat">845.5 ms</div>
+                </div>
+              </button>
+
+              <button class="op-card" type="button" role="tab" aria-selected="false" data-op-mode="native_gu">
+                <div>
+                  <div class="op-card-name">2. Native G+U (No Ext. Encoder)</div>
+                  <div class="op-card-desc">Beats AnomalyDINO (79.15%) &amp; MuSc (78.80%) natively</div>
+                </div>
+                <div class="op-card-score">
+                  <div class="op-card-big">79.48%</div>
+                  <div class="op-card-lat">967.3 ms</div>
+                </div>
+              </button>
+
+              <button class="op-card" type="button" role="tab" aria-selected="false" data-op-mode="fast_dino_u">
+                <div>
+                  <div class="op-card-name">3. Fast DINOv2-L + UND</div>
+                  <div class="op-card-desc">No CGF overhead; 7&times; lower latency with strong LOCO logic</div>
+                </div>
+                <div class="op-card-score">
+                  <div class="op-card-big">82.03%</div>
+                  <div class="op-card-lat">142.3 ms</div>
+                </div>
+              </button>
+
+              <button class="op-card active" type="button" role="tab" aria-selected="true" data-op-mode="full_gated">
+                <div>
+                  <div class="op-card-name">4. Full DINOv2-L + CGF + UND</div>
+                  <div class="op-card-desc">Peak 4-suite I-AUROC (82.28%) &amp; additive P-AP (36.20%)</div>
+                </div>
+                <div class="op-card-score">
+                  <div class="op-card-big">82.28%</div>
+                  <div class="op-card-lat">987.9 ms</div>
+                </div>
+              </button>
+            </div>
+
+            <div class="op-telemetry">
+              <div class="op-tele-top">
+                <h4 id="op-tele-title" class="op-tele-title">Full DINOv2-L + CGF + UND (Gated + U)</h4>
+                <span id="op-tele-macro" class="op-tele-macro">4-Suite Macro: 82.28% I-AUROC</span>
+              </div>
+
+              <div class="op-bars">
+                <div class="op-bar-row">
+                  <span class="op-bar-label">MVTec-AD (15)</span>
+                  <div class="op-bar-track"><div id="op-bar-mvtec" class="op-bar-fill" style="width: 97.81%;"></div></div>
+                  <span id="op-val-mvtec" class="op-bar-num">97.81%</span>
+                </div>
+                <div class="op-bar-row">
+                  <span class="op-bar-label">VisA (12)</span>
+                  <div class="op-bar-track"><div id="op-bar-visa" class="op-bar-fill steel" style="width: 92.11%;"></div></div>
+                  <span id="op-val-visa" class="op-bar-num">92.11%</span>
+                </div>
+                <div class="op-bar-row">
+                  <span class="op-bar-label">MVTec-LOCO (5)</span>
+                  <div class="op-bar-track"><div id="op-bar-loco" class="op-bar-fill emerald" style="width: 77.27%;"></div></div>
+                  <span id="op-val-loco" class="op-bar-num">77.27%</span>
+                </div>
+                <div class="op-bar-row">
+                  <span class="op-bar-label">GoodsAD (6)</span>
+                  <div class="op-bar-track"><div id="op-bar-goods" class="op-bar-fill" style="width: 61.92%;"></div></div>
+                  <span id="op-val-goods" class="op-bar-num">61.92%</span>
+                </div>
+              </div>
+
+              <div class="op-hw-row">
+                <div class="ba-stat">
+                  <div class="ba-stat-label">Latency (H200)</div>
+                  <div id="op-hw-lat" class="ba-stat-val copper">987.9 ms</div>
+                </div>
+                <div class="ba-stat">
+                  <div class="ba-stat-label">Peak VRAM</div>
+                  <div id="op-hw-vram" class="ba-stat-val steel">44.5 GB</div>
+                </div>
+                <div class="ba-stat">
+                  <div class="ba-stat-label">Pixel AP (P-AP)</div>
+                  <div id="op-hw-pap" class="ba-stat-val emerald">36.03% (36.20% add.)</div>
+                </div>
+              </div>
+
+              <p id="op-note" class="op-note">
+                Recommended when maximum 4-suite accuracy and sharpest pixel localization are required: CGF improves PRO@30 on 36/38 classes and P-AP on 29/38 classes (GoodsAD 6/6), while UND resolves logical faults on MVTec-LOCO.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Method & Interactive Animated SVG Architecture
+         ==================================================================== -->
+    <section id="method" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Method &amp; Architecture</div>
+          <h2 class="section-title">Unified Pixel-Flow MoT with Counterfactual Readout &amp; Anchored Adaptation</h2>
+          <p class="section-desc">
+            A single merged LoRA adapter (<code>r=128, &alpha;=256</code>; 814.7M parameters across 1,176 matrices) couples the understanding expert (<code>Und</code>) and rectified-flow generator (<code>Gen</code>) over shared KV prefixes without task-specific adapters or weight switching.
+          </p>
+        </div>
+
+        <!-- Interactive Animated SVG Flow Diagram -->
+        <div class="flow-svg-card reveal">
+          <div class="flow-svg-head">
+            <h3 class="flow-svg-title">Interactive Dual-Pathway Signal Flow</h3>
+            <div class="flow-mode-switch" role="tablist" aria-label="Architecture execution pathway">
+              <button class="flow-mode-btn active" type="button" role="tab" aria-selected="true" data-flow-mode="detect">Detection Mode (Symmetric CGF)</button>
+              <button class="flow-mode-btn" type="button" role="tab" aria-selected="false" data-flow-mode="edit">Editing Mode (UND Action Gate &amp; Box ODE)</button>
+            </div>
+          </div>
+
+          <div class="flow-svg-stage">
+            <svg id="arch-flow-svg" class="arch-svg" data-mode="detect" viewBox="0 0 980 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive UniFlow-IAD architecture diagram switching between Detection Mode and Editing Mode">
+              <defs>
+                <marker id="arr-copper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#F97316" />
+                </marker>
+                <marker id="arr-steel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#60A5FA" />
+                </marker>
+                <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2DD4BF" />
+                </marker>
+              </defs>
+
+              <!-- Shared Left Input Node -->
+              <g class="node-group">
+                <rect x="18" y="88" width="152" height="104" rx="12" fill="#181B22" stroke="#F97316" stroke-width="1.6" class="node-breathe" />
+                <text x="94" y="114" text-anchor="middle" fill="#FDBA74" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">INPUTS</text>
+                <text x="94" y="138" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">Query Image x</text>
+                <text x="94" y="159" text-anchor="middle" fill="#A19D95" font-family="Inter, sans-serif" font-size="11.5">+ Normal Refs R</text>
+                <text x="94" y="177" text-anchor="middle" fill="#A19D95" font-family="Inter, sans-serif" font-size="11.5">+ User Prompt</text>
+              </g>
+
+              <!-- Shared Central Backbone Node (MoT Shared KV) -->
+              <g class="node-group">
+                <rect x="234" y="72" width="194" height="136" rx="14" fill="#1E222B" stroke="#E5E0D8" stroke-opacity="0.35" stroke-width="1.6" />
+                <rect x="246" y="84" width="170" height="22" rx="6" fill="rgba(249,115,22,0.16)" />
+                <text x="331" y="99" text-anchor="middle" fill="#FDBA74" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">UNIFIED 8B-MoT</text>
+                <text x="331" y="128" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Shared KV Prefix</text>
+                <rect x="248" y="142" width="78" height="48" rx="8" fill="#141820" stroke="#60A5FA" stroke-width="1.3" />
+                <text x="287" y="164" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">UND</text>
+                <text x="287" y="180" text-anchor="middle" fill="#9B9890" font-family="Inter, sans-serif" font-size="9.5">Stage-2 Anchored</text>
+                <rect x="336" y="142" width="78" height="48" rx="8" fill="#141820" stroke="#F97316" stroke-width="1.3" />
+                <text x="375" y="164" text-anchor="middle" fill="#FDBA74" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">GEN</text>
+                <text x="375" y="180" text-anchor="middle" fill="#9B9890" font-family="Inter, sans-serif" font-size="9.5">588/588 Frozen</text>
+              </g>
+
+              <!-- Input -> Backbone connector -->
+              <path d="M 170 140 L 228 140" class="flow-path" stroke="#F97316" stroke-opacity="0.35" />
+              <path d="M 170 140 L 228 140" class="flow-dash" stroke="#F97316" marker-end="url(#arr-copper)" />
+
+              <!-- ================= DETECTION MODE (TOP PATHWAY) ================= -->
+              <g class="node-group mode-detect">
+                <path d="M 428 112 C 462 112, 466 64, 502 64" class="flow-path" stroke="#F97316" stroke-opacity="0.3" />
+                <path d="M 428 112 C 462 112, 466 64, 502 64" class="flow-dash" stroke="#F97316" marker-end="url(#arr-copper)" />
+
+                <rect x="508" y="20" width="204" height="92" rx="12" fill="#181B22" stroke="#F97316" stroke-width="1.7" class="node-breathe" />
+                <text x="610" y="42" text-anchor="middle" fill="#FDBA74" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">SYMMETRIC CGF READOUT</text>
+                <text x="610" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">v(R, C_rep) &minus; v(R, C_keep)</text>
+                <text x="610" y="84" text-anchor="middle" fill="#A19D95" font-family="JetBrains Mono, monospace" font-size="10.2">Same (z_t, t, &epsilon;) &middot; t &isin; {0.25,0.45,0.65}</text>
+                <text x="610" y="101" text-anchor="middle" fill="#2DD4BF" font-family="Inter, sans-serif" font-size="10.2">Matched normal refs eliminate bias</text>
+
+                <path d="M 712 66 L 764 66" class="flow-path" stroke="#2DD4BF" stroke-opacity="0.3" />
+                <path d="M 712 66 L 764 66" class="flow-dash" stroke="#2DD4BF" marker-end="url(#arr-emerald)" />
+
+                <rect x="770" y="20" width="192" height="92" rx="12" fill="#141C1E" stroke="#2DD4BF" stroke-width="1.7" />
+                <text x="866" y="42" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">PRE-EDIT DETECTION</text>
+                <text x="866" y="65" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13.2" font-weight="700">Pixel Map A(u) + U</text>
+                <text x="866" y="85" text-anchor="middle" fill="#D6D3CD" font-family="JetBrains Mono, monospace" font-size="10.5">79.48% Native G+U</text>
+                <text x="866" y="102" text-anchor="middle" fill="#FDBA74" font-family="JetBrains Mono, monospace" font-size="10.5">82.28% + DINOv2-L</text>
+              </g>
+
+              <!-- ================= EDITING MODE (BOTTOM PATHWAY) ================= -->
+              <g class="node-group mode-edit">
+                <path d="M 428 168 C 462 168, 466 212, 502 212" class="flow-path" stroke="#60A5FA" stroke-opacity="0.3" />
+                <path d="M 428 168 C 462 168, 466 212, 502 212" class="flow-dash" stroke="#60A5FA" marker-end="url(#arr-steel)" />
+
+                <rect x="508" y="164" width="204" height="96" rx="12" fill="#181B22" stroke="#60A5FA" stroke-width="1.7" class="node-breathe" />
+                <text x="610" y="186" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">DUAL EXECUTION GATE</text>
+                <text x="610" y="208" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">[ACTION:] &and; &lt;img&gt; + BBox</text>
+                <text x="610" y="229" text-anchor="middle" fill="#A19D95" font-family="JetBrains Mono, monospace" font-size="10.2">99.8% BBox Parse &middot; 94.33% Route</text>
+                <text x="610" y="247" text-anchor="middle" fill="#2DD4BF" font-family="Inter, sans-serif" font-size="10.2">0 / 224 False Edits on No-Edit Turns</text>
+
+                <path d="M 712 212 L 764 212" class="flow-path" stroke="#60A5FA" stroke-opacity="0.3" />
+                <path d="M 712 212 L 764 212" class="flow-dash" stroke="#60A5FA" marker-end="url(#arr-steel)" />
+
+                <rect x="770" y="164" width="192" height="96" rx="12" fill="#141924" stroke="#60A5FA" stroke-width="1.7" />
+                <text x="866" y="186" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">LOCALIZED ODE EDIT</text>
+                <text x="866" y="209" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13.2" font-weight="700">20-Step Feathered ODE</text>
+                <text x="866" y="229" text-anchor="middle" fill="#D6D3CD" font-family="JetBrains Mono, monospace" font-size="10.5">4-px Cosine Projection</text>
+                <text x="866" y="247" text-anchor="middle" fill="#FDBA74" font-family="JetBrains Mono, monospace" font-size="10.5">97.25% Ret. &middot; 1.94 s Synth.</text>
+              </g>
+            </svg>
+          </div>
+
+          <p id="flow-svg-caption" class="flow-svg-caption">
+            <strong>Detection Mode (Symmetric CGF):</strong> Query <code>x</code> and matched normal references <code>R</code> populate the shared KV prefix. Contrasting repair (<code>C_rep</code>) and preserve (<code>C_keep</code>) velocities at identical noise states isolates pre-edit anomaly map <code>A(u)</code>, fused late with <code>Und</code> log-odds for logical faults.
+          </p>
+        </div>
+
+        <figure class="figure-frame zoomable reveal" data-caption="Figure 2: UniFlow-IAD architecture, symmetric CGF readout, local ODE editing, and two-stage training. (a) Merged SenseNova-U1.5-8B-MoT couples Und and Gen via shared KV prefixes; gold marks primary Stage-2 adaptation (Und LoRA-B; LoRA-A uses 6x lower lr, 588/588 Gen tensors frozen). (b) Symmetric matched-reference repair-preserve contrast yields anomaly map A(u) (1 of 6 draws). (c) Predicted box drives 20-step feathered ODE repair.">
+          <span class="zoom-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            Click to zoom
+          </span>
+          <img src="static/images/architecture.png" alt="UniFlow-IAD architecture showing MoT backbone, symmetric CGF contrast, box-guided 20-step ODE editing, and anchored two-stage training." />
+          <figcaption class="figure-caption">
+            <strong>Figure 2: Architecture, symmetric CGF readout, local ODE editing, and anchored two-stage adaptation.</strong>
+            (a) Shared KV prefixes couple <code>Und</code> and <code>Gen</code>; Stage 2 keeps all <code>588/588</code> <code>Gen</code> LoRA tensors byte-identical (<code>max|&Delta;| = 0</code>).
+            (b) Paired repair&ndash;preserve velocity contrast under matched normal references yields pixel map <em>A(u)</em>.
+            (c) <code>Und</code>&rsquo;s predicted box drives a 20-step cosine-feathered Euler ODE.
+          </figcaption>
+        </figure>
+
+        <div class="method-grid">
+          <article class="method-card reveal">
+            <span class="method-step">01</span>
+            <h3>Symmetric Matched-Reference CGF</h3>
+            <p>
+              Instead of editing an image first, we query <code>Gen</code> on the <em>exact same</em> noisy state <code>(z_t, t, &epsilon;)</code> and matched normal references <code>R</code> under paired repair (<code>C_rep</code>) and preserve (<code>C_keep</code>) prompts. Eliminating reference-asymmetry confounds isolates pure repair intent as a pixel anomaly map averaged across <code>t &isin; {0.25, 0.45, 0.65}</code> (2 draws each), fused late with <code>Und</code> log-odds for logical faults.
+            </p>
+            <div class="formula-pill">
+              d(z<sub>t</sub>,t) = max(1&minus;t, 0.05) &middot; Unpatch(v<sub>&theta;</sub>(R, C<sub>rep</sub>) &minus; v<sub>&theta;</sub>(R, C<sub>keep</sub>))
+            </div>
+          </article>
+
+          <article class="method-card reveal reveal-delay-1">
+            <span class="method-step">02</span>
+            <h3>Understanding-Controlled Selective Editing</h3>
+            <p>
+              Without external detectors, <code>Und</code> predicts target boxes (<code>BBox: [x1, y1, x2, y2]</code>) and explicit action tags (<code>[ACTION: NONE|REPAIR|INJECT]</code>). Execution is jointly gated by both structured tags and native <code>&lt;img&gt;</code> generation tokens, confining a 20-step 4-px cosine-feathered Euler ODE with exterior projection strictly to requested edits and achieving <code>0/224</code> false edits.
+            </p>
+            <div class="formula-pill">
+              Gate = [ACTION: REPAIR|INJECT] &and; &lt;img&gt; &rarr; 20-step Feathered ODE
+            </div>
+          </article>
+
+          <article class="method-card reveal reveal-delay-2">
+            <span class="method-step">03</span>
+            <h3>Anchored Two-Stage MoT Adaptation</h3>
+            <p>
+              Trained solely on 184 public source classes (<code>Real-IAD</code> &amp; <code>Real-IAD_Variety</code>, zero target images, 2-tier deduplication verified): Stage 1 runs 1.0-epoch joint SFT over all 1,176 LoRA matrices; Stage 2 freezes all 588 <code>Gen</code> tensors (<code>max|&Delta;<sub>gen</sub>|=0</code>) and refines <code>Und</code> with KL anchoring, KV regularization, option-swap consistency, and asymmetric LRs to fix BBox parsing without drifting shared-KV generation.
+            </p>
+            <div class="formula-pill">
+              &lambda;<sub>KL</sub>=1.40 &middot; &lambda;<sub>KV</sub>=0.25 &middot; &lambda;<sub>swap</sub>=0.25 &middot; lr<sub>A</sub>=1.5e-6, lr<sub>B</sub>=9e-6
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Interactive Benchmark Results (Tables 1, 2, 6, 3A, 3B)
+         ==================================================================== -->
+    <section id="results" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Benchmark Results</div>
+          <h2 class="section-title">One Unified Model Across Four Held-Out Industrial Suites</h2>
+          <p class="section-desc">
+            Every <strong>UniFlow-IAD</strong> row below evaluates the exact same unified model with zero target-domain training and zero weight switching. Switch tabs to inspect animated key-metric comparisons and full paper tables.
+          </p>
+        </div>
+
+        <div class="tabs-bar reveal" role="tablist" aria-label="Benchmark result tables">
+          <button class="tab-btn bench-tab-btn active" role="tab" aria-selected="true" data-target="panel-det">
+            <span>1. Anomaly Detection</span>
+            <span class="tab-tag">Table 1</span>
+          </button>
+          <button class="tab-btn bench-tab-btn" role="tab" aria-selected="false" data-target="panel-synth">
+            <span>2. Target-Free Synthesis</span>
+            <span class="tab-tag">Tables 2 &amp; 6</span>
+          </button>
+          <button class="tab-btn bench-tab-btn" role="tab" aria-selected="false" data-target="panel-ground">
+            <span>3. Grounding &amp; QA</span>
+            <span class="tab-tag">Table 3A</span>
+          </button>
+          <button class="tab-btn bench-tab-btn" role="tab" aria-selected="false" data-target="panel-interact">
+            <span>4. Interactive Editing</span>
+            <span class="tab-tag">Table 3B</span>
+          </button>
+        </div>
+
+        <!-- ==================== TAB 1: DETECTION (TABLE 1) ==================== -->
+        <div id="panel-det" class="tab-panel bench-tab-panel active" role="tabpanel">
+          <div class="bench-visual-strip">
+            <div class="bench-visual-head">
+              <span class="bench-visual-title">4-Suite Macro I-AUROC Snapshot (%)</span>
+              <span class="bench-visual-note">38 held-out categories &middot; 8,442 test images &middot; 3-seed 4-shot</span>
+            </div>
+            <div class="bench-bars-grid">
+              <div class="bbar-item">
+                <span class="bbar-name ours">UniFlow-IAD (+DINOv2-L+CGF+U)</span>
+                <div class="bbar-track"><div class="bbar-fill ours" data-width="82.28"></div></div>
+                <span class="bbar-val">82.28%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name ours">UniFlow-IAD (Fast +DINOv2-L+U)</span>
+                <div class="bbar-track"><div class="bbar-fill ours" data-width="82.03"></div></div>
+                <span class="bbar-val">82.03%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">AnomalyVFM (C-RADIOv4-H)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="80.57"></div></div>
+                <span class="bbar-val">80.57%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">DINOv2-L (frozen baseline)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="80.30"></div></div>
+                <span class="bbar-val">80.30%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name ours">UniFlow-IAD (Native G+U, 0 ext.)</span>
+                <div class="bbar-track"><div class="bbar-fill ours" data-width="79.48"></div></div>
+                <span class="bbar-val">79.48%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">AnomalyDINO (DINOv2-L)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="79.15"></div></div>
+                <span class="bbar-val">79.15%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3 class="table-card-title">Table 1: Four-Suite Anomaly Detection, Segmentation &amp; Latency</h3>
+              <span class="table-card-meta">MVTec-AD &middot; VisA &middot; MVTec-LOCO &middot; GoodsAD (38 Categories, 8,442 Images; 3-Seed 4-Shot; Single H200)</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="col-left">Method</th>
+                    <th class="col-left">Backbone / Signals</th>
+                    <th class="col-center">Protocol</th>
+                    <th>I-AUROC</th>
+                    <th>P-AUROC</th>
+                    <th>PRO@30</th>
+                    <th>P-AP</th>
+                    <th>P-F1max</th>
+                    <th>ms/img</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-left"><code>PatchCore</code></td>
+                    <td class="col-left">WRN-50-2</td>
+                    <td class="col-center">4-shot</td>
+                    <td>73.29</td>
+                    <td>88.13</td>
+                    <td>70.50</td>
+                    <td>29.45</td>
+                    <td>32.23</td>
+                    <td>&ndash;</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>WinCLIP</code></td>
+                    <td class="col-left">CLIP ViT-L/14</td>
+                    <td class="col-center">0-shot</td>
+                    <td>67.28</td>
+                    <td>57.38</td>
+                    <td>30.79</td>
+                    <td>4.95</td>
+                    <td>9.66</td>
+                    <td>&ndash;</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>WinCLIP+</code></td>
+                    <td class="col-left">CLIP ViT-L/14</td>
+                    <td class="col-center">4-shot</td>
+                    <td>70.22</td>
+                    <td>87.83</td>
+                    <td>71.79</td>
+                    <td>23.61</td>
+                    <td>29.91</td>
+                    <td>48.5</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>AnomalyCLIP</code></td>
+                    <td class="col-left">ViT-L/14@336</td>
+                    <td class="col-center">0-shot</td>
+                    <td>72.74</td>
+                    <td>81.13</td>
+                    <td>72.13</td>
+                    <td>19.82</td>
+                    <td>26.14</td>
+                    <td>&ndash;</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>MuSc</code></td>
+                    <td class="col-left">Transductive</td>
+                    <td class="col-center">0-shot</td>
+                    <td>78.80</td>
+                    <td>89.08</td>
+                    <td>79.50</td>
+                    <td>36.01</td>
+                    <td>&ndash;</td>
+                    <td>&ndash;</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>AnomalyVFM</code></td>
+                    <td class="col-left">C-RADIOv4-H</td>
+                    <td class="col-center">0-shot</td>
+                    <td>80.57</td>
+                    <td>83.81</td>
+                    <td>77.06</td>
+                    <td>26.37</td>
+                    <td>30.90</td>
+                    <td>&ndash;</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>AnomalyDINO</code></td>
+                    <td class="col-left">DINOv2-L</td>
+                    <td class="col-center">4-shot</td>
+                    <td>79.15</td>
+                    <td class="best">91.70</td>
+                    <td>77.84</td>
+                    <td>36.13</td>
+                    <td>&ndash;</td>
+                    <td>&ndash;</td>
+                  </tr>
+                  <tr class="divider-top">
+                    <td class="col-left"><code>DINOv2-L</code> <em>(frozen baseline)</em></td>
+                    <td class="col-left">DINOv2-L (frozen)</td>
+                    <td class="col-center">4-shot</td>
+                    <td>80.30</td>
+                    <td>90.32</td>
+                    <td>80.97</td>
+                    <td>34.93</td>
+                    <td>39.29</td>
+                    <td>23.7</td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td class="col-left">UniFlow-IAD (Pure CGF <em>G</em><sub>cal</sub>)</td>
+                    <td class="col-left">MoT <code>Gen</code> only (native)</td>
+                    <td class="col-center">4-shot</td>
+                    <td>71.56</td>
+                    <td>79.13</td>
+                    <td>63.99</td>
+                    <td>20.63</td>
+                    <td>25.49</td>
+                    <td>845.5</td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td class="col-left">UniFlow-IAD (Native <em>G+U</em>)</td>
+                    <td class="col-left">MoT <code>Gen</code> + <code>Und</code> (native)</td>
+                    <td class="col-center">4-shot</td>
+                    <td>79.48</td>
+                    <td>79.13</td>
+                    <td>63.99</td>
+                    <td>20.63</td>
+                    <td>25.49</td>
+                    <td>967.3</td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td class="col-left">UniFlow-IAD (+DINOv2-L + <code>Und</code>, fast)</td>
+                    <td class="col-left">MoT <code>Und</code> + DINOv2-L (no CGF)</td>
+                    <td class="col-center">4-shot</td>
+                    <td>82.03</td>
+                    <td>90.32</td>
+                    <td>80.97</td>
+                    <td>34.93</td>
+                    <td>39.29</td>
+                    <td>142.3</td>
+                  </tr>
+                  <tr class="row-ours-strong">
+                    <td class="col-left">UniFlow-IAD (+DINOv2-L + CGF)</td>
+                    <td class="col-left">MoT <code>Gen</code> + DINOv2-L</td>
+                    <td class="col-center">4-shot</td>
+                    <td>81.18</td>
+                    <td>90.39</td>
+                    <td class="best">81.50</td>
+                    <td class="best">36.20</td>
+                    <td class="best">39.97</td>
+                    <td>869.3</td>
+                  </tr>
+                  <tr class="row-ours-strong">
+                    <td class="col-left">UniFlow-IAD (+DINOv2-L + CGF + <code>Und</code>)<sup>&dagger;</sup></td>
+                    <td class="col-left">MoT + DINOv2-L (gated+<em>U</em>)</td>
+                    <td class="col-center">4-shot</td>
+                    <td class="best">82.28</td>
+                    <td>90.40</td>
+                    <td>81.49</td>
+                    <td>36.03</td>
+                    <td>39.86</td>
+                    <td>987.9</td>
+                  </tr>
+                  <tr class="row-delta">
+                    <td class="col-left" colspan="3"><em>Best UniFlow-IAD gain over frozen DINOv2-L baseline (&Delta;, pp)</em></td>
+                    <td class="gain-val">+1.98</td>
+                    <td>+0.08</td>
+                    <td class="gain-val">+0.53</td>
+                    <td class="gain-val">+1.27</td>
+                    <td class="gain-val">+0.68</td>
+                    <td>+964.2</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footnote">
+              <sup>&dagger;</sup><code>Und</code> log-odds (<em>U</em>, 118.6 ms/img alone) adjusts image scores only, leaving the gated pixel map unchanged (81.23&rarr;82.28% I-AUROC). Native <code>G+U</code> without external encoders (79.48%) surpasses <code>AnomalyDINO</code> (79.15%) and <code>MuSc</code> (78.80%); adding CGF lifts PRO@30 on 36/38 classes, P-AP on 29/38 classes, and GoodsAD on 6/6 classes. On 31/25-class overlap-excluded subsets, UniFlow-IAD retains 81.99% / 81.65% I-AUROC and +1.29 pp P-AP.
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: SYNTHESIS (TABLES 2 & 6) ==================== -->
+        <div id="panel-synth" class="tab-panel bench-tab-panel" role="tabpanel">
+          <div class="bench-visual-strip">
+            <div class="bench-visual-head">
+              <span class="bench-visual-title">Feathered MVTec U-13 Target-Free Downstream Detection (I-AUC, %)</span>
+              <span class="bench-visual-note">5-seed ResNet18-UNet &middot; 1.94 s/img (44.9&times; faster than AnomalyAny)</span>
+            </div>
+            <div class="bench-bars-grid">
+              <div class="bbar-item">
+                <span class="bbar-name ours">UniFlow-IAD (in-ODE, 1.94 s)</span>
+                <div class="bbar-track"><div class="bbar-fill ours" data-width="83.37"></div></div>
+                <span class="bbar-val">83.37%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name ours">UniFlow-IAD (post-hoc, 1.93 s)</span>
+                <div class="bbar-track"><div class="bbar-fill ours" data-width="83.06"></div></div>
+                <span class="bbar-val">83.06%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">Base SenseNova-U1.5 (in-ODE)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="80.07"></div></div>
+                <span class="bbar-val">80.07%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">BAGEL-7B-MoT (feathered)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="79.56"></div></div>
+                <span class="bbar-val">79.56%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">FLUX.2-klein-4B (feathered)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="76.96"></div></div>
+                <span class="bbar-val">76.96%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">AnomalyAny (87.0 s)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="71.31"></div></div>
+                <span class="bbar-val">71.31%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtab-bar" role="tablist" aria-label="Synthesis dataset selector">
+            <button class="subtab-btn synth-subtab-btn active" role="tab" aria-selected="true" data-subtarget="sub-mvtec">
+              MVTec U-13 (Table 2 &middot; 519 imgs)
+            </button>
+            <button class="subtab-btn synth-subtab-btn" role="tab" aria-selected="false" data-subtarget="sub-visa">
+              VisA All-12 (Table 6 &middot; 480 imgs)
+            </button>
+          </div>
+
+          <!-- Sub-panel A: MVTec U-13 (Table 2) -->
+          <div id="sub-mvtec" class="subtab-panel synth-subtab-panel active">
+            <div class="table-card">
+              <div class="table-card-header">
+                <h3 class="table-card-title">Table 2: Target-Free Defect Synthesis on MVTec U-13</h3>
+                <span class="table-card-meta">519 test images &middot; 5-seed ResNet18-UNet (32 synthetic defects + real normals/class, mean&plusmn;std in %)</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="col-left">Mode / Method</th>
+                      <th class="col-center">Target-Free</th>
+                      <th>Time</th>
+                      <th>PSNR &uarr;</th>
+                      <th>FD &darr;</th>
+                      <th>P-AUC</th>
+                      <th>P-AP</th>
+                      <th>PRO@30</th>
+                      <th>I-AUC</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-group-header"><td colspan="9">MVTec U-13: Unclamped Outputs</td></tr>
+                    <tr>
+                      <td class="col-left"><code>BAGEL-7B-MoT</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>&ndash;</td>
+                      <td>9.95</td>
+                      <td>0.738</td>
+                      <td>60.97 <span class="std">&plusmn;3.03</span></td>
+                      <td>5.13 <span class="std">&plusmn;0.74</span></td>
+                      <td>28.52 <span class="std">&plusmn;3.43</span></td>
+                      <td>53.64 <span class="std">&plusmn;4.93</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>OmniGen2</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>&ndash;</td>
+                      <td>12.01</td>
+                      <td>0.639</td>
+                      <td>57.56 <span class="std">&plusmn;4.04</span></td>
+                      <td>5.01 <span class="std">&plusmn;0.36</span></td>
+                      <td>25.81 <span class="std">&plusmn;3.15</span></td>
+                      <td>55.55 <span class="std">&plusmn;3.46</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>FLUX.2-klein-4B</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>&ndash;</td>
+                      <td>18.94</td>
+                      <td>0.476</td>
+                      <td>60.06 <span class="std">&plusmn;5.55</span></td>
+                      <td>8.88 <span class="std">&plusmn;1.59</span></td>
+                      <td>34.51 <span class="std">&plusmn;5.22</span></td>
+                      <td>66.39 <span class="std">&plusmn;3.36</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>Base SenseNova-U1.5</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td class="best">1.93 s</td>
+                      <td>13.80</td>
+                      <td>0.580</td>
+                      <td>54.68 <span class="std">&plusmn;4.13</span></td>
+                      <td>14.32 <span class="std">&plusmn;2.46</span></td>
+                      <td>37.34 <span class="std">&plusmn;4.67</span></td>
+                      <td class="best">73.93 <span class="std">&plusmn;2.35</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>Anomagic</code><sup>&dagger;</sup> <em>(in-domain)</em></td>
+                      <td class="col-center"><span class="badge-tf-no">&times;</span></td>
+                      <td>0.44 s</td>
+                      <td>35.84</td>
+                      <td>0.409</td>
+                      <td>75.22 <span class="std">&plusmn;2.30</span></td>
+                      <td>25.38 <span class="std">&plusmn;0.95</span></td>
+                      <td>62.61 <span class="std">&plusmn;1.55</span></td>
+                      <td>77.36 <span class="std">&plusmn;2.24</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>AnomalyAny</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>87.0 s</td>
+                      <td class="best">33.43</td>
+                      <td class="best">0.423</td>
+                      <td class="best">67.10 <span class="std">&plusmn;2.93</span></td>
+                      <td class="best">18.20 <span class="std">&plusmn;1.59</span></td>
+                      <td class="best">47.10 <span class="std">&plusmn;3.58</span></td>
+                      <td>70.13 <span class="std">&plusmn;2.26</span></td>
+                    </tr>
+                    <tr class="row-ours">
+                      <td class="col-left">UniFlow-IAD (unclamped)</td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td class="best">1.93 s</td>
+                      <td>17.68</td>
+                      <td>0.544</td>
+                      <td>59.11 <span class="std">&plusmn;2.17</span></td>
+                      <td>15.11 <span class="std">&plusmn;0.62</span></td>
+                      <td>42.69 <span class="std">&plusmn;1.25</span></td>
+                      <td>70.58 <span class="std">&plusmn;3.37</span></td>
+                    </tr>
+
+                    <tr class="row-group-header"><td colspan="9">MVTec U-13: Feathered (4-px Cosine Feathering)</td></tr>
+                    <tr>
+                      <td class="col-left"><code>BAGEL-7B-MoT</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>&ndash;</td>
+                      <td>36.23</td>
+                      <td>0.474</td>
+                      <td>57.07 <span class="std">&plusmn;5.54</span></td>
+                      <td>18.10 <span class="std">&plusmn;2.98</span></td>
+                      <td>38.79 <span class="std">&plusmn;6.39</span></td>
+                      <td>79.56 <span class="std">&plusmn;1.09</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>OmniGen2</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>&ndash;</td>
+                      <td>38.39</td>
+                      <td>0.445</td>
+                      <td>56.45 <span class="std">&plusmn;4.68</span></td>
+                      <td>16.80 <span class="std">&plusmn;1.37</span></td>
+                      <td>40.63 <span class="std">&plusmn;4.91</span></td>
+                      <td>72.53 <span class="std">&plusmn;3.01</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>FLUX.2-klein-4B</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>&ndash;</td>
+                      <td>40.57</td>
+                      <td>0.396</td>
+                      <td>62.21 <span class="std">&plusmn;3.54</span></td>
+                      <td>20.59 <span class="std">&plusmn;1.24</span></td>
+                      <td>46.11 <span class="std">&plusmn;2.92</span></td>
+                      <td>76.96 <span class="std">&plusmn;2.70</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>Base SenseNova-U1.5</code> (post-hoc)</td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td class="best">1.93 s</td>
+                      <td>38.02</td>
+                      <td>0.464</td>
+                      <td>59.48 <span class="std">&plusmn;5.69</span></td>
+                      <td>20.15 <span class="std">&plusmn;2.86</span></td>
+                      <td>43.39 <span class="std">&plusmn;6.99</span></td>
+                      <td>79.26 <span class="std">&plusmn;1.44</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>Base SenseNova-U1.5</code> (in-ODE)</td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>1.94 s</td>
+                      <td>41.80</td>
+                      <td>0.414</td>
+                      <td>63.36 <span class="std">&plusmn;2.28</span></td>
+                      <td>22.77 <span class="std">&plusmn;1.35</span></td>
+                      <td>51.16 <span class="std">&plusmn;2.93</span></td>
+                      <td>80.07 <span class="std">&plusmn;2.40</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>Anomagic</code><sup>&dagger;</sup> <em>(in-domain)</em></td>
+                      <td class="col-center"><span class="badge-tf-no">&times;</span></td>
+                      <td>0.44 s</td>
+                      <td>53.39</td>
+                      <td>0.388</td>
+                      <td>70.55 <span class="std">&plusmn;1.70</span></td>
+                      <td>23.42 <span class="std">&plusmn;2.65</span></td>
+                      <td>56.58 <span class="std">&plusmn;2.55</span></td>
+                      <td>74.51 <span class="std">&plusmn;2.99</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>AnomalyAny</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>87.0 s</td>
+                      <td class="best">51.54</td>
+                      <td class="best">0.391</td>
+                      <td>61.01 <span class="std">&plusmn;3.58</span></td>
+                      <td>17.36 <span class="std">&plusmn;0.81</span></td>
+                      <td>43.04 <span class="std">&plusmn;3.95</span></td>
+                      <td>71.31 <span class="std">&plusmn;3.11</span></td>
+                    </tr>
+                    <tr class="row-ours">
+                      <td class="col-left">UniFlow-IAD (post-hoc)</td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td class="best">1.93 s</td>
+                      <td>38.38</td>
+                      <td>0.439</td>
+                      <td>61.60 <span class="std">&plusmn;3.69</span></td>
+                      <td>23.17 <span class="std">&plusmn;2.40</span></td>
+                      <td>49.15 <span class="std">&plusmn;5.40</span></td>
+                      <td>83.06 <span class="std">&plusmn;1.36</span></td>
+                    </tr>
+                    <tr class="row-ours-strong">
+                      <td class="col-left">UniFlow-IAD (in-ODE)</td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>1.94 s</td>
+                      <td>43.12</td>
+                      <td>0.404</td>
+                      <td class="best">68.75 <span class="std">&plusmn;2.92</span></td>
+                      <td class="best">25.36 <span class="std">&plusmn;0.97</span></td>
+                      <td class="best">53.38 <span class="std">&plusmn;2.00</span></td>
+                      <td class="best">83.37 <span class="std">&plusmn;1.75</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footnote">
+                Bold marks the best <em>target-free</em> result per mode. <sup>&dagger;</sup><code>Anomagic</code> is an in-domain target-trained baseline (<code>TF = &times;</code>). UniFlow-IAD beats <code>Base</code> under both matched post-hoc (+3.02 P-AP, +3.80 I-AUC) and matched in-ODE projection (all six metrics), leading target-free downstream detection (+8.0 pp P-AP, +12.1 pp I-AUC over <code>AnomalyAny</code>, <em>p</em> &le; 0.048) while running <strong>44.9&times; faster</strong> on <code>bottle</code> (1.94s vs. 87.0s; 71.0&times; 4-class mean).
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel B: VisA All-12 (Table 6) -->
+          <div id="sub-visa" class="subtab-panel synth-subtab-panel">
+            <div class="table-card">
+              <div class="table-card-header">
+                <h3 class="table-card-title">Table 6: Target-Free Defect Synthesis on VisA All-12</h3>
+                <span class="table-card-meta">480 test images aligned ID-for-ID with Anomagic<sup>&dagger;</sup> &middot; 5-seed ResNet18-UNet (mean&plusmn;std in %)</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="col-left">Mode / Method</th>
+                      <th class="col-center">Target-Free</th>
+                      <th>PSNR (dB) &uarr;</th>
+                      <th>Jump &uarr;</th>
+                      <th>FD &darr;</th>
+                      <th>P-AUC</th>
+                      <th>P-AP</th>
+                      <th>PRO@30</th>
+                      <th>I-AUC</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-group-header"><td colspan="9">VisA All-12: Unclamped Outputs</td></tr>
+                    <tr>
+                      <td class="col-left"><code>BAGEL-7B-MoT</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>13.47</td>
+                      <td>0.135</td>
+                      <td>0.638</td>
+                      <td>62.05 <span class="std">&plusmn;4.86</span></td>
+                      <td>1.29 <span class="std">&plusmn;0.58</span></td>
+                      <td>32.63 <span class="std">&plusmn;4.73</span></td>
+                      <td>48.26 <span class="std">&plusmn;4.77</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>OmniGen2</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>12.74</td>
+                      <td>0.089</td>
+                      <td>0.632</td>
+                      <td class="best">69.85 <span class="std">&plusmn;5.10</span></td>
+                      <td>2.08 <span class="std">&plusmn;1.36</span></td>
+                      <td class="best">37.68 <span class="std">&plusmn;3.46</span></td>
+                      <td>53.52 <span class="std">&plusmn;3.23</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>FLUX.2-klein-4B</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td class="best">20.69</td>
+                      <td>0.131</td>
+                      <td class="best">0.526</td>
+                      <td>59.96 <span class="std">&plusmn;4.17</span></td>
+                      <td>1.73 <span class="std">&plusmn;0.74</span></td>
+                      <td>30.01 <span class="std">&plusmn;4.95</span></td>
+                      <td>51.34 <span class="std">&plusmn;3.30</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>Anomagic</code><sup>&dagger;</sup> <em>(in-domain)</em></td>
+                      <td class="col-center"><span class="badge-tf-no">&times;</span></td>
+                      <td>32.73</td>
+                      <td>0.092</td>
+                      <td>0.450</td>
+                      <td>71.31 <span class="std">&plusmn;4.48</span></td>
+                      <td>9.98 <span class="std">&plusmn;0.86</span></td>
+                      <td>47.66 <span class="std">&plusmn;4.94</span></td>
+                      <td>68.88 <span class="std">&plusmn;5.48</span></td>
+                    </tr>
+                    <tr class="row-ours">
+                      <td class="col-left">UniFlow-IAD (unclamped)</td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>15.86</td>
+                      <td class="best">0.259</td>
+                      <td>0.580</td>
+                      <td>50.57 <span class="std">&plusmn;4.63</span></td>
+                      <td class="best">2.93 <span class="std">&plusmn;0.95</span></td>
+                      <td>26.58 <span class="std">&plusmn;3.80</span></td>
+                      <td class="best">64.83 <span class="std">&plusmn;4.39</span></td>
+                    </tr>
+
+                    <tr class="row-group-header"><td colspan="9">VisA All-12: Feathered (4-px Cosine Feathering)</td></tr>
+                    <tr>
+                      <td class="col-left"><code>BAGEL-7B-MoT</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>39.40</td>
+                      <td>0.204</td>
+                      <td>0.461</td>
+                      <td>62.06 <span class="std">&plusmn;2.42</span></td>
+                      <td>11.50 <span class="std">&plusmn;0.78</span></td>
+                      <td>39.10 <span class="std">&plusmn;3.70</span></td>
+                      <td>73.10 <span class="std">&plusmn;2.02</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>OmniGen2</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>40.91</td>
+                      <td>0.189</td>
+                      <td class="best">0.441</td>
+                      <td>59.38 <span class="std">&plusmn;5.30</span></td>
+                      <td>9.22 <span class="std">&plusmn;1.65</span></td>
+                      <td>35.76 <span class="std">&plusmn;3.74</span></td>
+                      <td>74.44 <span class="std">&plusmn;4.14</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>FLUX.2-klein-4B</code></td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>44.46</td>
+                      <td>0.154</td>
+                      <td>0.452</td>
+                      <td>60.81 <span class="std">&plusmn;5.73</span></td>
+                      <td>7.78 <span class="std">&plusmn;1.53</span></td>
+                      <td>40.53 <span class="std">&plusmn;6.92</span></td>
+                      <td>69.69 <span class="std">&plusmn;3.89</span></td>
+                    </tr>
+                    <tr>
+                      <td class="col-left"><code>Anomagic</code><sup>&dagger;</sup> <em>(in-domain)</em></td>
+                      <td class="col-center"><span class="badge-tf-no">&times;</span></td>
+                      <td>51.01</td>
+                      <td>0.082</td>
+                      <td>0.436</td>
+                      <td>78.34 <span class="std">&plusmn;4.23</span></td>
+                      <td>10.86 <span class="std">&plusmn;1.92</span></td>
+                      <td>56.24 <span class="std">&plusmn;5.88</span></td>
+                      <td>70.20 <span class="std">&plusmn;3.46</span></td>
+                    </tr>
+                    <tr class="row-ours-strong">
+                      <td class="col-left">UniFlow-IAD (post-hoc)</td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td>39.69</td>
+                      <td class="best">0.264</td>
+                      <td>0.450</td>
+                      <td>61.34 <span class="std">&plusmn;4.29</span></td>
+                      <td class="best">14.38 <span class="std">&plusmn;1.35</span></td>
+                      <td>43.16 <span class="std">&plusmn;5.99</span></td>
+                      <td class="best">75.08 <span class="std">&plusmn;4.87</span></td>
+                    </tr>
+                    <tr class="row-ours">
+                      <td class="col-left">UniFlow-IAD (in-ODE)</td>
+                      <td class="col-center"><span class="badge-tf-yes">&check;</span></td>
+                      <td class="best">46.88</td>
+                      <td>0.099</td>
+                      <td>0.458</td>
+                      <td class="best">66.06 <span class="std">&plusmn;6.31</span></td>
+                      <td>11.14 <span class="std">&plusmn;1.27</span></td>
+                      <td class="best">46.51 <span class="std">&plusmn;8.16</span></td>
+                      <td>64.21 <span class="std">&plusmn;3.76</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footnote">
+                Under matched post-hoc feathering on VisA All-12, UniFlow-IAD leads <em>all</em> methods (including in-domain <code>Anomagic</code><sup>&dagger;</sup>) on P-AP (14.38%, +6.59 pp vs. <code>FLUX.2</code>, <em>p</em> = 0.009) and I-AUROC (75.08%), while in-ODE projection leads target-free P-AUROC (66.06%), PRO@30 (46.51%), and exterior PSNR (46.88 dB).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: GROUNDING & QA (TABLE 3A) ==================== -->
+        <div id="panel-ground" class="tab-panel bench-tab-panel" role="tabpanel">
+          <div class="bench-visual-strip">
+            <div class="bench-visual-head">
+              <span class="bench-visual-title">MMAD-BBox Visual Grounding (ACC@0.5, %)</span>
+              <span class="bench-visual-note">5,076 held-out images &middot; direct decoding &middot; zero target training</span>
+            </div>
+            <div class="bench-bars-grid">
+              <div class="bbar-item">
+                <span class="bbar-name ours">UniFlow-IAD (Unified 8B)</span>
+                <div class="bbar-track"><div class="bbar-fill ours" data-width="65.92"></div></div>
+                <span class="bbar-val">32.96%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">AD-Copilot-7B (620K priv.)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="64.90"></div></div>
+                <span class="bbar-val">32.45%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">GLM-4.1V-9B-Thinking</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="50.78"></div></div>
+                <span class="bbar-val">25.39%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">ADOPD-4B (Industrial)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="49.36"></div></div>
+                <span class="bbar-val">24.68%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">Base SenseNova-U1.5</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="46.22"></div></div>
+                <span class="bbar-val">23.11%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">BAGEL-7B-MoT</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="35.14"></div></div>
+                <span class="bbar-val">17.57%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3 class="table-card-title">Table 3A: Held-Out Visual Grounding &amp; Diagnostic Visual QA</h3>
+              <span class="table-card-meta">MMAD-BBox (5,076 images) &middot; MMAD-MCQ 4K (4,000 questions; direct decoding)</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="col-left">Model</th>
+                    <th class="col-left">Model Family</th>
+                    <th>Union mIoU</th>
+                    <th>ACC@0.5</th>
+                    <th>ACC@0.3</th>
+                    <th>MMAD-MCQ 4K</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-left"><code>AD-Copilot-7B-Thinking</code> <em>(620K priv.)</em></td>
+                    <td class="col-left">Industrial VLM</td>
+                    <td class="best">33.19</td>
+                    <td>32.45</td>
+                    <td>46.65</td>
+                    <td class="best">79.05</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>ADOPD-4B</code></td>
+                    <td class="col-left">Industrial VLM</td>
+                    <td>29.61</td>
+                    <td>24.68</td>
+                    <td>43.18</td>
+                    <td>74.50</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>Qwen3.5-9B</code></td>
+                    <td class="col-left">General VLM</td>
+                    <td>20.46</td>
+                    <td>14.70</td>
+                    <td>29.94</td>
+                    <td>77.72</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>GLM-4.1V-9B-Thinking</code></td>
+                    <td class="col-left">General VLM</td>
+                    <td>27.68</td>
+                    <td>25.39</td>
+                    <td>36.33</td>
+                    <td>75.40</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>InternVL3.5-8B</code></td>
+                    <td class="col-left">General VLM</td>
+                    <td>6.49</td>
+                    <td>2.23</td>
+                    <td>7.15</td>
+                    <td>74.52</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>BAGEL-7B-MoT</code></td>
+                    <td class="col-left">Unified UMM</td>
+                    <td>22.60</td>
+                    <td>17.57</td>
+                    <td>33.69</td>
+                    <td>76.82</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>OmniGen2</code></td>
+                    <td class="col-left">Unified UMM</td>
+                    <td>11.73</td>
+                    <td>7.78</td>
+                    <td>14.56</td>
+                    <td>71.60</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>Base SenseNova-U1.5-8B-MoT</code></td>
+                    <td class="col-left">Unified Base</td>
+                    <td>26.63</td>
+                    <td>23.11</td>
+                    <td>39.03</td>
+                    <td>77.02</td>
+                  </tr>
+                  <tr class="row-ours-strong">
+                    <td class="col-left">UniFlow-IAD (Ours, 99.8% parse)</td>
+                    <td class="col-left"><strong>Unified UMM</strong></td>
+                    <td>33.13</td>
+                    <td class="best">32.96</td>
+                    <td class="best">47.99</td>
+                    <td>77.12</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footnote">
+              Trained strictly on public source classes, one unified UniFlow-IAD model matches the 620K-private <code>AD-Copilot-7B-Thinking</code> in Union mIoU (33.13% vs. 33.19%), leads all models on <code>ACC@0.5</code> (32.96%) and <code>ACC@0.3</code> (47.99%), and preserves &amp; slightly improves base accuracy on <code>MMAD-MCQ 4K</code> (77.12%, +3.00 pp on Defect Localization).
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: INTERACTIVE EDITING (TABLE 3B) ==================== -->
+        <div id="panel-interact" class="tab-panel bench-tab-panel" role="tabpanel">
+          <div class="bench-visual-strip">
+            <div class="bench-visual-head">
+              <span class="bench-visual-title">IAD-InteractBench-600 Routing Accuracy (%) &amp; Background Preservation</span>
+              <span class="bench-visual-note">224 No-Edit &middot; 188 Repair &middot; 188 Inject &middot; Single 8B model ties 13B modular chain</span>
+            </div>
+            <div class="bench-bars-grid">
+              <div class="bbar-item">
+                <span class="bbar-name ours">UniFlow-IAD (1-Mod 8B, 0/224)</span>
+                <div class="bbar-track"><div class="bbar-fill ours" data-width="94.33"></div></div>
+                <span class="bbar-val">94.33%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">Qwen3.5+FLUX.2 (2-Mod, 14/224)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="94.33"></div></div>
+                <span class="bbar-val">94.33%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">OmniGen2 (1-Mod 7B, 0/224)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="91.67"></div></div>
+                <span class="bbar-val">91.67%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">AD-Copilot+FLUX.2 (56/224)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="85.33"></div></div>
+                <span class="bbar-val">85.33%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">BAGEL-7B-MoT (120/224 false)</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="74.50"></div></div>
+                <span class="bbar-val">74.50%</span>
+              </div>
+              <div class="bbar-item">
+                <span class="bbar-name">Base SenseNova-U1.5</span>
+                <div class="bbar-track"><div class="bbar-fill" data-width="37.33"></div></div>
+                <span class="bbar-val">37.33%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3 class="table-card-title">Table 3B: Multi-Turn Interactive Editing &amp; Same-Model Gate Ablation</h3>
+              <span class="table-card-meta">IAD-InteractBench-600 (224 No-Edit &middot; 188 Repair &middot; 188 Inject)</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="col-left">System / Execution Gate</th>
+                    <th class="col-left">Arch.</th>
+                    <th>Routing</th>
+                    <th>Turn-1 Ref.</th>
+                    <th>False Edits &darr;</th>
+                    <th>Repair</th>
+                    <th>Inject F1</th>
+                    <th>Turn-2 Hold</th>
+                    <th>BG PSNR (<em>n</em>)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-left"><code>Base SenseNova-U1.5</code></td>
+                    <td class="col-left">1-Mod (8B)</td>
+                    <td>37.33</td>
+                    <td>34.80</td>
+                    <td>0/224<sup>&ddagger;</sup></td>
+                    <td>0/188</td>
+                    <td>0.00</td>
+                    <td>37.84</td>
+                    <td>&ndash;</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>BAGEL-7B-MoT</code></td>
+                    <td class="col-left">1-Mod (7B)</td>
+                    <td>74.50</td>
+                    <td>&ndash;</td>
+                    <td>120/224</td>
+                    <td>169/188</td>
+                    <td>95.34</td>
+                    <td>39.86</td>
+                    <td>29.19 (478)<sup>&ast;</sup></td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>OmniGen2</code></td>
+                    <td class="col-left">1-Mod (7B)</td>
+                    <td>91.67</td>
+                    <td>44.59</td>
+                    <td class="best">0/224</td>
+                    <td class="best">182/188<sup>&sect;</sup></td>
+                    <td>86.75</td>
+                    <td>50.00</td>
+                    <td>27.86 (324)</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>Qwen3.5-9B + FLUX.2</code></td>
+                    <td class="col-left">2-Mod (13B)</td>
+                    <td class="best">94.33</td>
+                    <td>59.12</td>
+                    <td>14/224</td>
+                    <td>176/188</td>
+                    <td>96.77</td>
+                    <td class="best">67.57</td>
+                    <td>31.82 (361)</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left"><code>AD-Copilot + FLUX.2</code></td>
+                    <td class="col-left">2-Mod (11B)</td>
+                    <td>85.33</td>
+                    <td class="best">63.18</td>
+                    <td>56/224</td>
+                    <td>158/188</td>
+                    <td class="best">99.20</td>
+                    <td>66.89</td>
+                    <td>32.30 (344)</td>
+                  </tr>
+                  <tr class="row-ours-strong">
+                    <td class="col-left">UniFlow-IAD (Joint Tag + <code>&lt;img&gt;</code>)</td>
+                    <td class="col-left"><strong>1-Mod (8B)</strong></td>
+                    <td class="best">94.33</td>
+                    <td>23.31</td>
+                    <td class="best">0/224</td>
+                    <td>170/188</td>
+                    <td>95.56</td>
+                    <td>62.84</td>
+                    <td class="best">35.26 (343)</td>
+                  </tr>
+
+                  <tr class="row-group-header"><td colspan="9">Execution-Gate Ablation on Identical UniFlow-IAD 600-Episode Predictions (Zero Retraining)</td></tr>
+                  <tr>
+                    <td class="col-left">&nbsp;&nbsp;Free-form text / tag (no <code>&lt;img&gt;</code> req.)</td>
+                    <td class="col-left">Same 8B</td>
+                    <td>96.67</td>
+                    <td>23.31</td>
+                    <td class="cost-val">5/224</td>
+                    <td>187/188</td>
+                    <td>96.13</td>
+                    <td>62.84</td>
+                    <td>&ndash;</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left">&nbsp;&nbsp;Structured <code>[ACTION:]</code> tag only</td>
+                    <td class="col-left">Same 8B</td>
+                    <td>94.83</td>
+                    <td>23.31</td>
+                    <td>0/224</td>
+                    <td>173/188</td>
+                    <td>95.56</td>
+                    <td>62.84</td>
+                    <td>&ndash;</td>
+                  </tr>
+                  <tr>
+                    <td class="col-left">&nbsp;&nbsp;Native <code>&lt;img&gt;</code> only <em>(binary edit/hold)</em></td>
+                    <td class="col-left">Same 8B</td>
+                    <td>95.67<sup>&para;</sup></td>
+                    <td>23.31</td>
+                    <td>0/224</td>
+                    <td class="col-center" colspan="2"><em>350/376 edit triggers (no action/box)</em></td>
+                    <td>62.84</td>
+                    <td>&ndash;</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footnote">
+              <sup>&ddagger;</sup><code>Base</code> emits 0 edits on any turn (excluded from bolding). <sup>&ast;</sup><code>BAGEL</code> reports 478 unclamped renders. <sup>&sect;</sup><code>OmniGen2</code> routes 182/188 repairs (180 rendered). <sup>&para;</sup>Binary edit-vs-hold accuracy only (<code>&lt;img&gt;</code> alone cannot specify action or bounding box). On autonomous diagnose-and-repair turns (<em>n</em> = 131), UniFlow-IAD reaches <strong>34.07 dB</strong> background PSNR vs. 28.05&ndash;28.56 dB for modular <code>FLUX.2</code> chains.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Mechanistic Synergy & Stability Analysis (with Table 4)
+         ==================================================================== -->
+    <section id="analysis" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Mechanistic Analysis &amp; Ablations</div>
+          <h2 class="section-title">Verified Cross-Task Synergy, Selective Repair &amp; Shared-KV Stability</h2>
+          <p class="section-desc">
+            Controlled factorization, 9-arm multi-defect repair audits, and single-anchor leave-one-out ablations explain how understanding and generation reinforce each other, and where zero-shot boundaries lie.
+          </p>
+        </div>
+
+        <div class="mechanism-stack">
+          <!-- Mechanism 1: Mutual Synergy -->
+          <article class="mechanism-card reveal">
+            <div class="mechanism-head">
+              <h3>1. Signal Factorization &amp; 1,741 Bidirectional Error Rescues</h3>
+              <div class="stat-pills">
+                <span class="stat-pill">1,025 U &rarr; V+G rescues</span>
+                <span class="stat-pill steel">716 V+G &rarr; U rescues</span>
+                <span class="stat-pill copper">Only 11 regressions / 9,017</span>
+              </div>
+            </div>
+            <p class="mechanism-summary">
+              Factorizing native signals (visual matching <em>V</em>, calibrated CGF <em>G</em><sub>cal</sub>, and understanding log-odds <em>U</em>) across 38 held-out classes reveals genuinely complementary error modes: CGF alone lifts <em>V</em> by <strong>+2.29 pp P-AP</strong>, while native <code>G+U</code> without external encoders reaches <strong>79.48%</strong> I-AUROC (surpassing every single branch as well as <code>AnomalyDINO</code> and <code>MuSc</code>). Across 9,017 split evaluations, <em>U</em> catches logical faults on <code>MVTec-LOCO</code> missed by local appearance (1,025 rescues), whereas <em>V+G</em> catches cluttered surface flaws on <code>GoodsAD</code> (716 rescues) with only 11 both-correct regressions.
+            </p>
+            <figure class="figure-frame zoomable mechanism-fig" data-caption="Figure 3: Cross-task complementarity under identical weights across 38 categories. (a) Factorizing V, CGF (G_cal), and Und (U) shows native G+U without external encoders (79.48%) beats every branch and AnomalyDINO; fusing onto DINOv2-L reaches 82.28%. (b) Native V+G <-> U error rescue (Seed 0, 9,017 split evals): U rescues 1,025 errors and V+G rescues 716 (11 regressions).">
+              <span class="zoom-badge">Zoom</span>
+              <img src="static/images/synergy.png" alt="Cross-task complementarity chart showing signal factorization and 1,741 bidirectional error rescues between V+G and U." />
+            </figure>
+          </article>
+
+          <!-- Mechanism 2: Controlled Selective Repair -->
+          <article class="mechanism-card reveal">
+            <div class="mechanism-head">
+              <h3>2. Controlled Multi-Defect Selective Repair (120 Held-Out Images)</h3>
+              <div class="stat-pills">
+                <span class="stat-pill">+11.24 pp vs. Shifted (p=5.6e-9)</span>
+                <span class="stat-pill steel">97.25% Non-Target Retention</span>
+                <span class="stat-pill copper">85.0% Hit Rate (vs. 59.2% Base)</span>
+              </div>
+            </div>
+            <p class="mechanism-summary">
+              On 120 held-out images containing &ge;2 distinct defects (60 MVTec-AD, 60 VisA), each model uses only its own first predicted box (no ground truth) for a 20-step ODE repair scored by frozen <code>DINOv2-L</code>. Holding <code>Gen</code> fixed, shifting the box to a disjoint equal-area mask drops target suppression from +11.56% to +0.32% (<strong>&Delta; = +11.24 pp</strong>). Classical <code>Telea</code> (&minus;12.59%) and <code>Blur</code> (&minus;10.79%) worsen anomaly scores via blur artifacts, while <code>Ref-Paste</code> erodes adjacent defects (90.25% vs. <strong>97.25%</strong> retention, <em>p</em> = 3.9e-5). Tighter <code>Und</code> grounding lifts box hit rate from 59.2% (Base) to <strong>85.0%</strong> and valid-box PSNR from 38.88 to <strong>45.74 dB</strong>.
+            </p>
+            <figure class="figure-frame zoomable mechanism-fig" data-caption="Figure 4: Controlled multi-defect repair on 120 held-out images (60 MVTec-AD, 60 VisA; frozen DINOv2-L scorer). (a) Paired target-suppression gains (Delta, 95% CIs) over spatial, classical, and stage controls. (b) Non-target retention (100% = intact).">
+              <span class="zoom-badge">Zoom</span>
+              <img src="static/images/repair_forest.png" alt="Forest plot of 9-arm controlled multi-defect repair showing target suppression gains and 97.25% non-target retention." />
+            </figure>
+          </article>
+
+          <!-- Mechanism 3: Stage-2 Anchoring & Shared-KV Stability -->
+          <article class="mechanism-card reveal">
+            <div class="mechanism-head">
+              <h3>3. Stage-2 Anchoring &amp; Unclamped Shared-KV ODE Stability</h3>
+              <div class="stat-pills">
+                <span class="stat-pill">588/588 Gen Tensors Frozen</span>
+                <span class="stat-pill steel">38.68 / 35.68 dB (130 ODEs)</span>
+                <span class="stat-pill copper">SSIM 0.964 / 0.945</span>
+              </div>
+            </div>
+            <p class="mechanism-summary">
+              Because <code>Gen</code> attends to <code>Und</code>&rsquo;s shared KV prefixes, updating <code>Und</code> alone can silently drift pixel generation even with <code>Gen</code> frozen (<code>max|&Delta;<sub>gen</sub>| = 0</code>). Across 130 <em>unclamped</em> 20-step ODEs (65 repair, 65 synthesis; matched inputs/seeds), Stage 2 lifts BBox parsing from 55.7%&rarr;99.8% while keeping cross-stage PSNR at <strong>38.68 / 35.68 dB</strong> (&Delta;Supp = +0.023%, &Delta;Jump = +0.0032). Leave-one-out controls cleanly dissociate each anchor: KL protects <code>MMAD-MCQ 4K</code>, KV protects repair ODE PSNR (+0.98 dB), and option-swap eliminates the final false edit (0 vs. 1/224).
+            </p>
+            <figure class="figure-frame zoomable mechanism-fig" data-caption="Figure 5: Stage 1 to Stage 2 Und gains vs. shared-KV stability. (a) Stage 2 lifts Und metrics with 588/588 Gen tensors frozen (max|Delta| = 0). (b) 130 unclamped ODEs (65 repair, 65 synth.): PSNR 38.68 / 35.68 dB (Delta Supp = +0.02%, Delta Jump = +0.003).">
+              <span class="zoom-badge">Zoom</span>
+              <img src="static/images/stage2_stability.png" alt="Stage 1 to Stage 2 progression chart and 130-sample unclamped ODE shared-KV stability distribution." />
+            </figure>
+
+            <!-- Table 4: Single-Anchor Leave-One-Out Controls -->
+            <div class="table-card" style="margin-top: 20px;">
+              <div class="table-card-header">
+                <h4 class="table-card-title">Table 4: Stage 1 &rarr; Stage 2 Progression &amp; Single-Anchor Leave-One-Out Ablation</h4>
+                <span class="table-card-meta">Identical Stage-1 init, data order &amp; seed (1.0 epoch); 588/588 Gen LoRA tensors frozen</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th class="col-left">Stage / Single-Anchor Control</th>
+                      <th>BBox Parse / @0.5</th>
+                      <th>MCQ 4K</th>
+                      <th>Swap Cons.</th>
+                      <th>InteractBench (False / Inj.)</th>
+                      <th>Repair ODE</th>
+                      <th>Synth. ODE</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="col-left">Stage 1 (Joint SFT, 1.0 ep, 184 cls)</td>
+                      <td>55.7% / 26.0%</td>
+                      <td>76.48%</td>
+                      <td>81.50%</td>
+                      <td>89.5% (1/224 / 86.4)</td>
+                      <td class="col-center" colspan="2"><em>Stage-1 reference (max|&Delta;<sub>gen</sub>| = 0)</em></td>
+                    </tr>
+                    <tr class="row-ours-strong">
+                      <td class="col-left">Stage 2 Full (KL + KV + Swap; Ours)</td>
+                      <td>99.8% / 33.0%</td>
+                      <td>77.12%</td>
+                      <td>85.00%</td>
+                      <td>94.3% (<span class="best">0/224</span> / 95.6)</td>
+                      <td><span class="best">38.68</span> dB (<span class="best">0.964</span>)</td>
+                      <td>35.68 dB (<span class="best">0.945</span>)</td>
+                    </tr>
+                    <tr>
+                      <td class="col-left">&nbsp;&nbsp;w/o KL anchoring (&lambda;<sub>KL</sub> = 0)</td>
+                      <td><span class="best">100%</span> / <span class="best">34.9%</span></td>
+                      <td class="cost-val">76.45%</td>
+                      <td class="best">86.25%</td>
+                      <td>95.0% (0/224 / <span class="best">97.0</span>)</td>
+                      <td>37.92 dB (0.961)</td>
+                      <td class="cost-val">35.13 dB (0.941)</td>
+                    </tr>
+                    <tr>
+                      <td class="col-left">&nbsp;&nbsp;w/o KV regularization (&lambda;<sub>KV</sub> = 0)</td>
+                      <td>99.9% / 32.6%</td>
+                      <td>77.10%</td>
+                      <td>85.00%</td>
+                      <td><span class="best">95.2%</span> (0/224 / 95.8)</td>
+                      <td class="cost-val">37.70 dB (0.961)</td>
+                      <td>35.48 dB (0.941)</td>
+                    </tr>
+                    <tr>
+                      <td class="col-left">&nbsp;&nbsp;w/o Option-swap (&lambda;<sub>swap</sub> = 0)</td>
+                      <td>99.9% / <span class="cost-val">32.5%</span></td>
+                      <td class="best">77.15%</td>
+                      <td class="cost-val">84.00%</td>
+                      <td>94.3% (<span class="cost-val">1/224</span> / 95.0)</td>
+                      <td>38.57 dB (0.960)</td>
+                      <td><span class="best">35.82</span> dB (0.939)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Interactive Qualitative Gallery (4 High-Res Tabs + 2.1x Lightbox)
+         ==================================================================== -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Qualitative Showcase</div>
+          <h2 class="section-title">Interactive Visual Gallery &amp; Candid Failure Audits</h2>
+          <p class="section-desc">
+            Switch tabs to inspect target-free defect synthesis across 12 materials, multi-defect repair seam continuity, lowest-PSNR drift rollouts, multi-turn execution strips, and visual grounding dialogues. Click any figure for fullscreen 2.1&times; inspection.
+          </p>
+        </div>
+
+        <div class="gallery-tabs reveal" role="tablist" aria-label="Qualitative gallery categories">
+          <button class="gallery-tab-btn active" role="tab" aria-selected="true" data-gallery="gal-overview">Overview</button>
+          <button class="gallery-tab-btn" role="tab" aria-selected="false" data-gallery="gal-materials">12-Material Synthesis</button>
+          <button class="gallery-tab-btn" role="tab" aria-selected="false" data-gallery="gal-repair">Multi-Defect Repair &amp; Worst-PSNR Audit</button>
+          <button class="gallery-tab-btn" role="tab" aria-selected="false" data-gallery="gal-interact">Interactive Strips &amp; Grounding</button>
+        </div>
+
+        <!-- Gallery 1: Overview -->
+        <div id="gal-overview" class="gallery-panel active" role="tabpanel">
+          <figure class="figure-frame zoomable" data-caption="Qualitative overview: (a) Matched-mask crops under 4-px feathering on three held-out materials (hazelnut hole, metal_nut stain, pipe_fryum scratch; VisA AnomalyAny shown as a single-sample reference). (b) Box repair on pipe_fryum (+24.5% vs. -0.3% shifted) and Turn-2 zero-drift hold on normal candle.">
+            <span class="zoom-badge">Click to zoom</span>
+            <img src="static/images/qualitative.png" alt="Qualitative comparison of defect synthesis, localized box repair on pipe_fryum, and zero-drift Turn-2 hold on normal candle." />
+            <figcaption class="figure-caption">
+              <strong>Overview: Defect synthesis, localized repair, and zero-drift hold from one unified model.</strong>
+              (a) Matched-mask 4-px feathered synthesis across three held-out materials (<code>hazelnut</code> hole, <code>metal_nut</code> stain, <code>pipe_fryum</code> scratch).
+              (b) Box-guided repair on <code>pipe_fryum</code> (+24.5% suppression vs. &minus;0.3% shifted mask) and Turn-2 no-edit hold on normal <code>candle</code>.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Gallery 2: 12-Material Synthesis -->
+        <div id="gal-materials" class="gallery-panel" role="tabpanel">
+          <figure class="figure-frame zoomable" data-caption="Curated target-free defect synthesis gallery across 12 distinct industrial materials (251%-291% ROI zoom, 512x512 outputs, zero target-domain training), comparing UniFlow-IAD (in-ODE projection and post-hoc feathering) against AnomalyAny, FLUX.2-klein, BAGEL-7B, and OmniGen2.">
+            <span class="zoom-badge">Click to zoom</span>
+            <img src="static/images/gallery_extra_gen.png" alt="Curated 12-material target-free defect synthesis comparison gallery at 251-291% ROI zoom." loading="lazy" />
+            <figcaption class="figure-caption">
+              <strong>12-Material Target-Free Synthesis Gallery (251%&ndash;291% ROI zoom, 512&sup2; outputs, zero target training).</strong>
+              Side-by-side comparison of <strong>UniFlow-IAD</strong> (both in-ODE projection and common post-hoc feathering) against <code>AnomalyAny</code>, <code>FLUX.2-klein</code>, <code>BAGEL-7B</code>, and <code>OmniGen2</code>.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Gallery 3: Multi-Defect Repair & Worst-PSNR Audit -->
+        <div id="gal-repair" class="gallery-panel" role="tabpanel">
+          <figure class="figure-frame zoomable" data-caption="Multi-defect repair seam continuity and unclamped shared-KV drift audit. (a) Five held-out multi-defect cases repaired inside identical predicted boxes: UniFlow-IAD heals targeted defects cleanly while preserving adjacent defects, whereas Base introduces texture artifacts, Ref-Paste leaves seams, and Telea blurs. (b) Lowest-PSNR synthesis and repair rollouts from the 130-sample unclamped Stage-1->Stage-2 ODE audit (14.45-26.04 dB) showing preserved global defect geometry.">
+            <span class="zoom-badge">Click to zoom</span>
+            <img src="static/images/gallery_repair_seam.png" alt="Multi-defect repair seam continuity comparison and lowest-PSNR unclamped ODE drift inspection." loading="lazy" />
+            <figcaption class="figure-caption">
+              <strong>Multi-Defect Repair Seam Continuity &amp; Worst-PSNR Drift Audit.</strong>
+              (a) Five held-out multi-defect cases repaired inside identical predicted boxes: <strong>UniFlow-IAD</strong> heals targeted defects cleanly while keeping adjacent defects intact, whereas <code>Ref-Paste</code> leaves cut-and-paste seams and <code>Telea</code> collapses into blur.
+              (b) Candid inspection of the lowest-PSNR rollouts from the 130-sample unclamped Stage-1&rarr;Stage-2 ODE audit (14.45&ndash;26.04 dB), confirming preserved global defect geometry.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Gallery 4: Interactive Strips & Grounding -->
+        <div id="gal-interact" class="gallery-panel" role="tabpanel">
+          <div class="gallery-dual-stack">
+            <figure class="figure-frame zoomable" data-caption="Multi-turn interactive strips on IAD-InteractBench showing turn summaries, [ACTION:] tags, native <img> flags, and executor dispatches across repair, zero-drift hold, defect injection, and strict-gate diagnostic edge cases.">
+              <span class="zoom-badge">Click to zoom</span>
+              <img src="static/images/gallery_interact.png" alt="Multi-turn interactive strips on IAD-InteractBench illustrating repair, zero-drift hold, defect injection, and strict-gate edge cases." loading="lazy" />
+              <figcaption class="figure-caption">
+                <strong>Multi-Turn Interactive Execution Strips (<code>IAD-InteractBench</code>).</strong>
+                Turn-by-turn summaries with explicit <code>[ACTION:]</code> tags, native <code>&lt;img&gt;</code> flags, and executor dispatches across localized repair, zero-drift hold, defect injection, and strict-gate edge cases.
+              </figcaption>
+            </figure>
+
+            <figure class="figure-frame zoomable" data-caption="Qualitative visual grounding, diagnostic QA, and multi-turn inspection dialogues. (a) Six held-out MMAD-BBox / MMAD-MCQ examples across all four suites (dashed green GT boxes, solid blue predictions), including a candid MVTec-LOCO logical-anomaly failure. (b) Three multi-turn transcript excerpts on IAD-InteractBench.">
+              <span class="zoom-badge">Click to zoom</span>
+              <img src="static/images/gallery_understanding.png" alt="Qualitative MMAD visual grounding, diagnostic QA across four suites, and multi-turn inspection dialogue transcripts." loading="lazy" />
+              <figcaption class="figure-caption">
+                <strong>Visual Grounding, Diagnostic QA &amp; Multi-Turn Inspection Dialogues.</strong>
+                (a) Six held-out <code>MMAD-BBox</code> / <code>MMAD-MCQ</code> examples across all four suites (dashed green GT boxes, solid blue predictions), including a candid <code>MVTec-LOCO</code> logical-anomaly failure.
+                (b) Three multi-turn transcripts illustrating autonomous diagnose-then-repair, normal confirmation + controlled injection, and adversarial Turn-2 refusal.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BibTeX Citation (Obsidian Dark Console)
+         ==================================================================== -->
+    <section id="bibtex" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Citation</div>
+          <h2 class="section-title">BibTeX</h2>
+          <p class="section-desc">
+            If you find <strong>UniFlow-IAD</strong> useful for your research on unified multimodal inspection, counterfactual flow detection, or controllable industrial editing, please consider citing:
+          </p>
+        </div>
+
+
+        <div class="bibtex-box reveal">
+          <button id="copy-bibtex-btn" class="copy-btn" type="button" aria-label="Copy BibTeX citation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy BibTeX</span>
+          </button>
+<pre><code id="bibtex-code">@article{uniflow_iad_2026,
+  title   = {UniFlow-IAD: A Unified Multimodal Model for Industrial Anomaly Detection, Grounding, and Generation},
+  author  = {Zheng, Haoyu and Zhu, Jiaqi and Zhang, Wenqiao and Li, Juncheng and Xiao, Jun and Zhuang, Yueting},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>UniFlow-IAD</strong> Project Page &middot; Released under the <strong>Apache-2.0 License</strong>. All post-training imagery derives exclusively from public industrial source datasets.
+      </p>
+      <div class="footer-links">
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Fullscreen 2.1x Figure Lightbox Modal
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Figure inspector">
+    <div class="lightbox-toolbar">
+      <span id="lightbox-counter" class="lightbox-counter">Figure 1 / 10</span>
+      <div class="lightbox-controls">
+        <button id="lightbox-prev" class="lb-btn" type="button" aria-label="Previous figure">&larr; Prev</button>
+        <button id="lightbox-next" class="lb-btn" type="button" aria-label="Next figure">Next &rarr;</button>
+        <button id="lightbox-zoom" class="lb-btn" type="button" aria-label="Toggle zoom level">Zoom: Fit</button>
+        <button id="lightbox-close" class="lb-btn" type="button" aria-label="Close lightbox">Close &times;</button>
+      </div>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <img id="lightbox-img" alt="" />
+    </div>
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <!-- Lightweight Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="static/js/main.js"></script>
+</body>
+</html>

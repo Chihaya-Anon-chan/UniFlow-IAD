@@ -1,0 +1,2988 @@
+{
+  "schema_version": "uniflow_iad_repair_multidefect_120_manifest_v1",
+  "description": "120-image multi-defect localized repair evaluation cohort (60 MVTec-AD + 60 VisA) with GT connected-component areas, pre-edit DINOv2-L anomaly scores, and fixed target assignments.",
+  "num_samples": 120,
+  "target_definitions": {
+    "largest_gt_comp": "GT defect connected component with largest pixel area on each image (box-independent)",
+    "hottest_preedit_comp": "GT defect connected component with highest pre-edit frozen DINOv2-L score (box-independent)",
+    "union_all_gt": "Union of all GT defect pixels on each image (total defect suppression, box-independent)",
+    "pred_box_matched": "Original P0 predicted-box-matched target component (parity audit vs phase1_merged.json)"
+  },
+  "cohort_diagnostics": {
+    "total_images": 120,
+    "multi_component_images": 120,
+    "largest_equals_hottest_count": 61,
+    "largest_equals_hottest_pct": 50.83,
+    "shared_valid_count": 76,
+    "shared_valid_champ_base_same_comp_count": 60,
+    "shared_valid_champ_base_diff_comp_count": 16
+  },
+  "samples": {
+    "mvtec_ad::bottle::MVTec-AD/bottle/test/broken_small/001.png": {
+      "dataset": "mvtec_ad",
+      "idx": 0,
+      "category": "bottle",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        810,
+        132,
+        31
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.449438,
+        0.331808,
+        0.418014
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::pill::MVTec-AD/pill/test/combined/014.png": {
+      "dataset": "mvtec_ad",
+      "idx": 8,
+      "category": "pill",
+      "num_gt_components": 8,
+      "comp_areas_px": [
+        423,
+        31,
+        31,
+        30,
+        25,
+        24,
+        21,
+        20
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.373883,
+        0.336843,
+        0.355564,
+        0.360605,
+        0.407965,
+        0.371342,
+        0.408632,
+        0.413906
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 7,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::cable::MVTec-AD/cable/test/combined/000.png": {
+      "dataset": "mvtec_ad",
+      "idx": 16,
+      "category": "cable",
+      "num_gt_components": 8,
+      "comp_areas_px": [
+        2160,
+        157,
+        86,
+        70,
+        51,
+        46,
+        26,
+        22
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.382483,
+        0.435474,
+        0.43433,
+        0.432353,
+        0.392768,
+        0.453014,
+        0.398898,
+        0.40696
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 5,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::screw::MVTec-AD/screw/test/thread_side/001.png": {
+      "dataset": "mvtec_ad",
+      "idx": 24,
+      "category": "screw",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        174,
+        152,
+        49
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.342528,
+        0.329109,
+        0.298474
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 2
+    },
+    "mvtec_ad::capsule::MVTec-AD/capsule/test/scratch/015.png": {
+      "dataset": "mvtec_ad",
+      "idx": 32,
+      "category": "capsule",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        493,
+        317
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.272343,
+        0.310378
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::tile::MVTec-AD/tile/test/crack/011.png": {
+      "dataset": "mvtec_ad",
+      "idx": 40,
+      "category": "tile",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        670,
+        173
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.549823,
+        0.520962
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::grid::MVTec-AD/grid/test/thread/005.png": {
+      "dataset": "mvtec_ad",
+      "idx": 48,
+      "category": "grid",
+      "num_gt_components": 6,
+      "comp_areas_px": [
+        505,
+        160,
+        133,
+        84,
+        59,
+        35
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.548882,
+        0.530901,
+        0.504813,
+        0.491405,
+        0.51213,
+        0.512224
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::transistor::MVTec-AD/transistor/test/damaged_case/004.png": {
+      "dataset": "mvtec_ad",
+      "idx": 56,
+      "category": "transistor",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        1501,
+        163
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.346563,
+        0.414969
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::fryum::VisA/fryum/test/bad/007.JPG": {
+      "dataset": "visa",
+      "idx": 4,
+      "category": "fryum",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        383,
+        114,
+        81,
+        76,
+        16
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.23818,
+        0.276824,
+        0.199602,
+        0.285596,
+        0.270448
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::candle::VisA/candle/test/bad/029.JPG": {
+      "dataset": "visa",
+      "idx": 12,
+      "category": "candle",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        36,
+        25,
+        16
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.315845,
+        0.185351,
+        0.135454
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pcb3::VisA/pcb3/test/bad/064.JPG": {
+      "dataset": "visa",
+      "idx": 20,
+      "category": "pcb3",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        81,
+        27,
+        23,
+        22,
+        18
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.357971,
+        0.271074,
+        0.253443,
+        0.1975,
+        0.251399
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::macaroni1::VisA/macaroni1/test/bad/042.JPG": {
+      "dataset": "visa",
+      "idx": 28,
+      "category": "macaroni1",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        31,
+        17
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.399739,
+        0.360698
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::cashew::VisA/cashew/test/bad/011.JPG": {
+      "dataset": "visa",
+      "idx": 36,
+      "category": "cashew",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        151,
+        135
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.319773,
+        0.307674
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "visa::pipe_fryum::VisA/pipe_fryum/test/bad/006.JPG": {
+      "dataset": "visa",
+      "idx": 44,
+      "category": "pipe_fryum",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        116,
+        19
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.360209,
+        0.233
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pcb3::VisA/pcb3/test/bad/045.JPG": {
+      "dataset": "visa",
+      "idx": 52,
+      "category": "pcb3",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        51,
+        23,
+        19,
+        18
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.301568,
+        0.277967,
+        0.222171,
+        0.244539
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::cable::MVTec-AD/cable/test/combined/003.png": {
+      "dataset": "mvtec_ad",
+      "idx": 1,
+      "category": "cable",
+      "num_gt_components": 10,
+      "comp_areas_px": [
+        1343,
+        170,
+        121,
+        105,
+        103,
+        76,
+        47,
+        38,
+        36,
+        16
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.314609,
+        0.352515,
+        0.436324,
+        0.372467,
+        0.442371,
+        0.380048,
+        0.455344,
+        0.330527,
+        0.360343,
+        0.43205
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 6,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::screw::MVTec-AD/screw/test/thread_side/000.png": {
+      "dataset": "mvtec_ad",
+      "idx": 9,
+      "category": "screw",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        42,
+        32,
+        25
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.296964,
+        0.330182,
+        0.302679
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::capsule::MVTec-AD/capsule/test/scratch/004.png": {
+      "dataset": "mvtec_ad",
+      "idx": 17,
+      "category": "capsule",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        637,
+        26
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.29413,
+        0.262721
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::tile::MVTec-AD/tile/test/crack/004.png": {
+      "dataset": "mvtec_ad",
+      "idx": 25,
+      "category": "tile",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        601,
+        30
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.545913,
+        0.492607
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::carpet::MVTec-AD/carpet/test/cut/011.png": {
+      "dataset": "mvtec_ad",
+      "idx": 33,
+      "category": "carpet",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        3155,
+        235
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.398287,
+        0.402041
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::toothbrush::MVTec-AD/toothbrush/test/defective/003.png": {
+      "dataset": "mvtec_ad",
+      "idx": 41,
+      "category": "toothbrush",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        141,
+        120,
+        102,
+        51
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.359945,
+        0.334157,
+        0.32739,
+        0.369164
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 3,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::hazelnut::MVTec-AD/hazelnut/test/cut/013.png": {
+      "dataset": "mvtec_ad",
+      "idx": 49,
+      "category": "hazelnut",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        546,
+        90,
+        41,
+        24
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.398344,
+        0.387292,
+        0.353226,
+        0.316579
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::wood::MVTec-AD/wood/test/scratch/016.png": {
+      "dataset": "mvtec_ad",
+      "idx": 57,
+      "category": "wood",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        1372,
+        1013,
+        860,
+        667,
+        146
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.422675,
+        0.44083,
+        0.452932,
+        0.440474,
+        0.442297
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 2,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 3
+    },
+    "visa::macaroni1::VisA/macaroni1/test/bad/009.JPG": {
+      "dataset": "visa",
+      "idx": 5,
+      "category": "macaroni1",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        136,
+        16
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.342345,
+        0.272363
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::capsules::VisA/capsules/test/bad/048.JPG": {
+      "dataset": "visa",
+      "idx": 13,
+      "category": "capsules",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        351,
+        202
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.507768,
+        0.397554
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pcb4::VisA/pcb4/test/bad/074.JPG": {
+      "dataset": "visa",
+      "idx": 21,
+      "category": "pcb4",
+      "num_gt_components": 6,
+      "comp_areas_px": [
+        223,
+        216,
+        98,
+        80,
+        46,
+        18
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.296551,
+        0.261136,
+        0.27601,
+        0.220262,
+        0.282123,
+        0.216188
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": null
+    },
+    "visa::pcb1::VisA/pcb1/test/bad/014.JPG": {
+      "dataset": "visa",
+      "idx": 29,
+      "category": "pcb1",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        72,
+        69,
+        65
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.302445,
+        0.342142,
+        0.32169
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::chewinggum::VisA/chewinggum/test/bad/053.JPG": {
+      "dataset": "visa",
+      "idx": 37,
+      "category": "chewinggum",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        1203,
+        354,
+        258
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.440778,
+        0.267861,
+        0.445136
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 2,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::candle::VisA/candle/test/bad/022.JPG": {
+      "dataset": "visa",
+      "idx": 45,
+      "category": "candle",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        67,
+        17
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.323128,
+        0.280628
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::pcb4::VisA/pcb4/test/bad/050.JPG": {
+      "dataset": "visa",
+      "idx": 53,
+      "category": "pcb4",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        848,
+        242,
+        231,
+        216,
+        152
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.285995,
+        0.329636,
+        0.319112,
+        0.308666,
+        0.218851
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::capsule::MVTec-AD/capsule/test/poke/009.png": {
+      "dataset": "mvtec_ad",
+      "idx": 2,
+      "category": "capsule",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        87,
+        59
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.332142,
+        0.209667
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::tile::MVTec-AD/tile/test/crack/007.png": {
+      "dataset": "mvtec_ad",
+      "idx": 10,
+      "category": "tile",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        1721,
+        37,
+        23
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.536182,
+        0.543697,
+        0.548809
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 2,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::carpet::MVTec-AD/carpet/test/color/002.png": {
+      "dataset": "mvtec_ad",
+      "idx": 18,
+      "category": "carpet",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        1076,
+        507
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.365139,
+        0.345383
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::toothbrush::MVTec-AD/toothbrush/test/defective/002.png": {
+      "dataset": "mvtec_ad",
+      "idx": 26,
+      "category": "toothbrush",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        407,
+        142,
+        64,
+        35
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.352633,
+        0.395454,
+        0.348521,
+        0.348117
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": 1
+    },
+    "mvtec_ad::grid::MVTec-AD/grid/test/thread/010.png": {
+      "dataset": "mvtec_ad",
+      "idx": 34,
+      "category": "grid",
+      "num_gt_components": 7,
+      "comp_areas_px": [
+        792,
+        213,
+        181,
+        178,
+        96,
+        88,
+        44
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.483035,
+        0.442765,
+        0.480602,
+        0.452508,
+        0.46947,
+        0.461803,
+        0.469226
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 1
+    },
+    "mvtec_ad::transistor::MVTec-AD/transistor/test/damaged_case/000.png": {
+      "dataset": "mvtec_ad",
+      "idx": 42,
+      "category": "transistor",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        772,
+        198
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.315453,
+        0.34905
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::leather::MVTec-AD/leather/test/glue/007.png": {
+      "dataset": "mvtec_ad",
+      "idx": 50,
+      "category": "leather",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        216,
+        98
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.553188,
+        0.554483
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": 1
+    },
+    "mvtec_ad::zipper::MVTec-AD/zipper/test/fabric_border/016.png": {
+      "dataset": "mvtec_ad",
+      "idx": 58,
+      "category": "zipper",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        929,
+        727,
+        625
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.297124,
+        0.380103,
+        0.389202
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 2,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": 2
+    },
+    "visa::macaroni2::VisA/macaroni2/test/bad/097.JPG": {
+      "dataset": "visa",
+      "idx": 6,
+      "category": "macaroni2",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        24,
+        16
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.289426,
+        0.260891
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": 1
+    },
+    "visa::cashew::VisA/cashew/test/bad/002.JPG": {
+      "dataset": "visa",
+      "idx": 14,
+      "category": "cashew",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        213,
+        57
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.265608,
+        0.210543
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pipe_fryum::VisA/pipe_fryum/test/bad/089.JPG": {
+      "dataset": "visa",
+      "idx": 22,
+      "category": "pipe_fryum",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        204,
+        30,
+        28
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.27492,
+        0.244226,
+        0.242615
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "visa::pcb2::VisA/pcb2/test/bad/040.JPG": {
+      "dataset": "visa",
+      "idx": 30,
+      "category": "pcb2",
+      "num_gt_components": 8,
+      "comp_areas_px": [
+        795,
+        71,
+        46,
+        42,
+        41,
+        41,
+        35,
+        33
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.343672,
+        0.340752,
+        0.367695,
+        0.288421,
+        0.31951,
+        0.360619,
+        0.362704,
+        0.375337
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 7,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 3,
+      "base_target_comp_idx": null
+    },
+    "visa::fryum::VisA/fryum/test/bad/003.JPG": {
+      "dataset": "visa",
+      "idx": 38,
+      "category": "fryum",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        236,
+        81,
+        26
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.380929,
+        0.229156,
+        0.257158
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::capsules::VisA/capsules/test/bad/051.JPG": {
+      "dataset": "visa",
+      "idx": 46,
+      "category": "capsules",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        150,
+        140
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.46982,
+        0.422106
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::pipe_fryum::VisA/pipe_fryum/test/bad/011.JPG": {
+      "dataset": "visa",
+      "idx": 54,
+      "category": "pipe_fryum",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        176,
+        108
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.35021,
+        0.369457
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::carpet::MVTec-AD/carpet/test/color/011.png": {
+      "dataset": "mvtec_ad",
+      "idx": 3,
+      "category": "carpet",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        98,
+        70,
+        62
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.360316,
+        0.387052,
+        0.425704
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 2,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 2,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::toothbrush::MVTec-AD/toothbrush/test/defective/019.png": {
+      "dataset": "mvtec_ad",
+      "idx": 11,
+      "category": "toothbrush",
+      "num_gt_components": 6,
+      "comp_areas_px": [
+        946,
+        115,
+        30,
+        29,
+        18,
+        16
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.417959,
+        0.300009,
+        0.345874,
+        0.333354,
+        0.322165,
+        0.292841
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 2,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::grid::MVTec-AD/grid/test/thread/006.png": {
+      "dataset": "mvtec_ad",
+      "idx": 19,
+      "category": "grid",
+      "num_gt_components": 8,
+      "comp_areas_px": [
+        464,
+        85,
+        81,
+        81,
+        79,
+        70,
+        63,
+        61
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.468338,
+        0.404719,
+        0.395131,
+        0.41026,
+        0.41315,
+        0.424531,
+        0.437777,
+        0.397366
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::transistor::MVTec-AD/transistor/test/cut_lead/004.png": {
+      "dataset": "mvtec_ad",
+      "idx": 27,
+      "category": "transistor",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        1207,
+        1134
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.208118,
+        0.19812
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::hazelnut::MVTec-AD/hazelnut/test/print/002.png": {
+      "dataset": "mvtec_ad",
+      "idx": 35,
+      "category": "hazelnut",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        421,
+        319,
+        287,
+        187,
+        18
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.571259,
+        0.504608,
+        0.536144,
+        0.464273,
+        0.360268
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 4
+    },
+    "mvtec_ad::wood::MVTec-AD/wood/test/combined/005.png": {
+      "dataset": "mvtec_ad",
+      "idx": 43,
+      "category": "wood",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        146,
+        131,
+        130,
+        105,
+        66
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.476577,
+        0.509816,
+        0.502134,
+        0.440107,
+        0.455219
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 2,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::metal_nut::MVTec-AD/metal_nut/test/scratch/004.png": {
+      "dataset": "mvtec_ad",
+      "idx": 51,
+      "category": "metal_nut",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        1543,
+        943,
+        230
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.414322,
+        0.396718,
+        0.359238
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 1
+    },
+    "mvtec_ad::cable::MVTec-AD/cable/test/poke_insulation/003.png": {
+      "dataset": "mvtec_ad",
+      "idx": 59,
+      "category": "cable",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        733,
+        45,
+        44,
+        18
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.397746,
+        0.34916,
+        0.362391,
+        0.341311
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pcb1::VisA/pcb1/test/bad/013.JPG": {
+      "dataset": "visa",
+      "idx": 7,
+      "category": "pcb1",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        88,
+        54,
+        54,
+        49
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.325297,
+        0.293424,
+        0.271406,
+        0.237187
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::chewinggum::VisA/chewinggum/test/bad/042.JPG": {
+      "dataset": "visa",
+      "idx": 15,
+      "category": "chewinggum",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        849,
+        258,
+        38
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.352055,
+        0.335846,
+        0.23851
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::candle::VisA/candle/test/bad/074.JPG": {
+      "dataset": "visa",
+      "idx": 23,
+      "category": "candle",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        47,
+        36,
+        19
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.379117,
+        0.360275,
+        0.323538
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pcb3::VisA/pcb3/test/bad/077.JPG": {
+      "dataset": "visa",
+      "idx": 31,
+      "category": "pcb3",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        197,
+        76,
+        54,
+        34,
+        31
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.37286,
+        0.419341,
+        0.270099,
+        0.232617,
+        0.33948
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::macaroni1::VisA/macaroni1/test/bad/096.JPG": {
+      "dataset": "visa",
+      "idx": 39,
+      "category": "macaroni1",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        36,
+        25
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.201987,
+        0.180575
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "visa::cashew::VisA/cashew/test/bad/018.JPG": {
+      "dataset": "visa",
+      "idx": 47,
+      "category": "cashew",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        124,
+        83
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.336344,
+        0.318293
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::candle::VisA/candle/test/bad/023.JPG": {
+      "dataset": "visa",
+      "idx": 55,
+      "category": "candle",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        112,
+        49
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.291008,
+        0.327538
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::grid::MVTec-AD/grid/test/thread/009.png": {
+      "dataset": "mvtec_ad",
+      "idx": 4,
+      "category": "grid",
+      "num_gt_components": 16,
+      "comp_areas_px": [
+        111,
+        98,
+        93,
+        93,
+        91,
+        84,
+        84,
+        62,
+        62,
+        57,
+        45,
+        34,
+        32,
+        28,
+        24,
+        22
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.469709,
+        0.470342,
+        0.477519,
+        0.443156,
+        0.481025,
+        0.49943,
+        0.495584,
+        0.469821,
+        0.423724,
+        0.49061,
+        0.495677,
+        0.385748,
+        0.464625,
+        0.435189,
+        0.405083,
+        0.396583
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 5,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 4,
+      "base_target_comp_idx": 9
+    },
+    "mvtec_ad::transistor::MVTec-AD/transistor/test/bent_lead/009.png": {
+      "dataset": "mvtec_ad",
+      "idx": 12,
+      "category": "transistor",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        318,
+        267
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.353226,
+        0.326262
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::hazelnut::MVTec-AD/hazelnut/test/print/007.png": {
+      "dataset": "mvtec_ad",
+      "idx": 20,
+      "category": "hazelnut",
+      "num_gt_components": 6,
+      "comp_areas_px": [
+        728,
+        353,
+        113,
+        63,
+        21,
+        19
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.452626,
+        0.457223,
+        0.406494,
+        0.463661,
+        0.376776,
+        0.351652
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::wood::MVTec-AD/wood/test/color/003.png": {
+      "dataset": "mvtec_ad",
+      "idx": 28,
+      "category": "wood",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        168,
+        152,
+        128,
+        116,
+        79
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.568641,
+        0.565971,
+        0.544046,
+        0.595696,
+        0.57558
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": 1
+    },
+    "mvtec_ad::leather::MVTec-AD/leather/test/cut/004.png": {
+      "dataset": "mvtec_ad",
+      "idx": 36,
+      "category": "leather",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        277,
+        235
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.53196,
+        0.50108
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::zipper::MVTec-AD/zipper/test/combined/004.png": {
+      "dataset": "mvtec_ad",
+      "idx": 44,
+      "category": "zipper",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        788,
+        666,
+        392
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.201454,
+        0.417156,
+        0.36561
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 2,
+      "base_target_comp_idx": 1
+    },
+    "mvtec_ad::pill::MVTec-AD/pill/test/combined/012.png": {
+      "dataset": "mvtec_ad",
+      "idx": 52,
+      "category": "pill",
+      "num_gt_components": 6,
+      "comp_areas_px": [
+        417,
+        89,
+        40,
+        37,
+        33,
+        32
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.298075,
+        0.349985,
+        0.298852,
+        0.240064,
+        0.291747,
+        0.322809
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::candle::VisA/candle/test/bad/081.JPG": {
+      "dataset": "visa",
+      "idx": 0,
+      "category": "candle",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        46,
+        30,
+        26,
+        25
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.391971,
+        0.380672,
+        0.300999,
+        0.389599
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pcb2::VisA/pcb2/test/bad/045.JPG": {
+      "dataset": "visa",
+      "idx": 8,
+      "category": "pcb2",
+      "num_gt_components": 12,
+      "comp_areas_px": [
+        40,
+        40,
+        36,
+        35,
+        35,
+        35,
+        35,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.250339,
+        0.252394,
+        0.238987,
+        0.231523,
+        0.248468,
+        0.274108,
+        0.288785,
+        0.30568,
+        0.253168,
+        0.264549,
+        0.241513,
+        0.235501
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 7,
+      "largest_equals_hottest": false,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "visa::fryum::VisA/fryum/test/bad/009.JPG": {
+      "dataset": "visa",
+      "idx": 16,
+      "category": "fryum",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        353,
+        144,
+        56,
+        39,
+        26
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.367351,
+        0.407649,
+        0.377184,
+        0.344151,
+        0.278206
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 1
+    },
+    "visa::capsules::VisA/capsules/test/bad/049.JPG": {
+      "dataset": "visa",
+      "idx": 24,
+      "category": "capsules",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        342,
+        232
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.479702,
+        0.39548
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::pcb4::VisA/pcb4/test/bad/003.JPG": {
+      "dataset": "visa",
+      "idx": 32,
+      "category": "pcb4",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        238,
+        165,
+        87,
+        83,
+        23
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.4089,
+        0.248246,
+        0.214601,
+        0.304659,
+        0.192214
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pcb1::VisA/pcb1/test/bad/020.JPG": {
+      "dataset": "visa",
+      "idx": 40,
+      "category": "pcb1",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        154,
+        66,
+        33
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.313459,
+        0.260539,
+        0.210638
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::chewinggum::VisA/chewinggum/test/bad/060.JPG": {
+      "dataset": "visa",
+      "idx": 48,
+      "category": "chewinggum",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        570,
+        33,
+        16
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.42603,
+        0.23088,
+        0.264792
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::capsules::VisA/capsules/test/bad/052.JPG": {
+      "dataset": "visa",
+      "idx": 56,
+      "category": "capsules",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        355,
+        242
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.435657,
+        0.334526
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::hazelnut::MVTec-AD/hazelnut/test/print/010.png": {
+      "dataset": "mvtec_ad",
+      "idx": 5,
+      "category": "hazelnut",
+      "num_gt_components": 7,
+      "comp_areas_px": [
+        766,
+        479,
+        149,
+        95,
+        37,
+        30,
+        18
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.506973,
+        0.534674,
+        0.488635,
+        0.470239,
+        0.49582,
+        0.471049,
+        0.363556
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::wood::MVTec-AD/wood/test/scratch/015.png": {
+      "dataset": "mvtec_ad",
+      "idx": 13,
+      "category": "wood",
+      "num_gt_components": 6,
+      "comp_areas_px": [
+        492,
+        350,
+        198,
+        163,
+        150,
+        143
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.462609,
+        0.447965,
+        0.472071,
+        0.472426,
+        0.461785,
+        0.462989
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 3,
+      "base_target_comp_idx": 2
+    },
+    "mvtec_ad::leather::MVTec-AD/leather/test/glue/004.png": {
+      "dataset": "mvtec_ad",
+      "idx": 21,
+      "category": "leather",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        56,
+        27,
+        23
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.504483,
+        0.509643,
+        0.480122
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 1
+    },
+    "mvtec_ad::zipper::MVTec-AD/zipper/test/broken_teeth/007.png": {
+      "dataset": "mvtec_ad",
+      "idx": 29,
+      "category": "zipper",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        2053,
+        845,
+        202
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.350534,
+        0.32012,
+        0.213461
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::metal_nut::MVTec-AD/metal_nut/test/scratch/007.png": {
+      "dataset": "mvtec_ad",
+      "idx": 37,
+      "category": "metal_nut",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        1167,
+        921,
+        831,
+        739
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.421361,
+        0.427048,
+        0.321635,
+        0.319323
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 3
+    },
+    "mvtec_ad::bottle::MVTec-AD/bottle/test/contamination/008.png": {
+      "dataset": "mvtec_ad",
+      "idx": 45,
+      "category": "bottle",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        10532,
+        286
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.283741,
+        0.38035
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::screw::MVTec-AD/screw/test/scratch_neck/005.png": {
+      "dataset": "mvtec_ad",
+      "idx": 53,
+      "category": "screw",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        81,
+        53
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.390539,
+        0.364881
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "visa::capsules::VisA/capsules/test/bad/047.JPG": {
+      "dataset": "visa",
+      "idx": 1,
+      "category": "capsules",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        270,
+        161
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.469224,
+        0.433917
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::pcb3::VisA/pcb3/test/bad/046.JPG": {
+      "dataset": "visa",
+      "idx": 9,
+      "category": "pcb3",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        51,
+        50,
+        42,
+        39,
+        36
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.307847,
+        0.296774,
+        0.328207,
+        0.342311,
+        0.281987
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "visa::macaroni1::VisA/macaroni1/test/bad/011.JPG": {
+      "dataset": "visa",
+      "idx": 17,
+      "category": "macaroni1",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        33,
+        19
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.284876,
+        0.266852
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "visa::cashew::VisA/cashew/test/bad/006.JPG": {
+      "dataset": "visa",
+      "idx": 25,
+      "category": "cashew",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        84,
+        60
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.268313,
+        0.339823
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pipe_fryum::VisA/pipe_fryum/test/bad/004.JPG": {
+      "dataset": "visa",
+      "idx": 33,
+      "category": "pipe_fryum",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        167,
+        27
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.318447,
+        0.342472
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pcb2::VisA/pcb2/test/bad/092.JPG": {
+      "dataset": "visa",
+      "idx": 41,
+      "category": "pcb2",
+      "num_gt_components": 6,
+      "comp_areas_px": [
+        139,
+        95,
+        44,
+        24,
+        19,
+        18
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.327919,
+        0.294717,
+        0.276827,
+        0.227039,
+        0.324318,
+        0.292784
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::fryum::VisA/fryum/test/bad/004.JPG": {
+      "dataset": "visa",
+      "idx": 49,
+      "category": "fryum",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        108,
+        30,
+        16
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.452194,
+        0.366987,
+        0.431289
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::cashew::VisA/cashew/test/bad/030.JPG": {
+      "dataset": "visa",
+      "idx": 57,
+      "category": "cashew",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        41,
+        41
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.454189,
+        0.485236
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": 1
+    },
+    "mvtec_ad::leather::MVTec-AD/leather/test/color/012.png": {
+      "dataset": "mvtec_ad",
+      "idx": 6,
+      "category": "leather",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        78,
+        50,
+        16
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.513899,
+        0.469964,
+        0.494233
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::zipper::MVTec-AD/zipper/test/combined/015.png": {
+      "dataset": "mvtec_ad",
+      "idx": 14,
+      "category": "zipper",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        1937,
+        1265,
+        764,
+        677
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.228482,
+        0.232137,
+        0.303706,
+        0.386642
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 3,
+      "base_target_comp_idx": 3
+    },
+    "mvtec_ad::metal_nut::MVTec-AD/metal_nut/test/bent/015.png": {
+      "dataset": "mvtec_ad",
+      "idx": 22,
+      "category": "metal_nut",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        2147,
+        144,
+        36,
+        19
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.443385,
+        0.338276,
+        0.370816,
+        0.453189
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::bottle::MVTec-AD/bottle/test/broken_small/011.png": {
+      "dataset": "mvtec_ad",
+      "idx": 30,
+      "category": "bottle",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        1245,
+        17
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.414802,
+        0.335909
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::pill::MVTec-AD/pill/test/combined/010.png": {
+      "dataset": "mvtec_ad",
+      "idx": 38,
+      "category": "pill",
+      "num_gt_components": 6,
+      "comp_areas_px": [
+        1184,
+        58,
+        57,
+        31,
+        31,
+        21
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.30395,
+        0.332822,
+        0.317433,
+        0.214358,
+        0.238157,
+        0.25599
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::cable::MVTec-AD/cable/test/poke_insulation/005.png": {
+      "dataset": "mvtec_ad",
+      "idx": 46,
+      "category": "cable",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        100,
+        82,
+        81,
+        79,
+        74
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.436343,
+        0.430966,
+        0.427384,
+        0.423048,
+        0.450584
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 4,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": null
+    },
+    "mvtec_ad::tile::MVTec-AD/tile/test/rough/001.png": {
+      "dataset": "mvtec_ad",
+      "idx": 54,
+      "category": "tile",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        6150,
+        27
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.443275,
+        0.429098
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::cashew::VisA/cashew/test/bad/000.JPG": {
+      "dataset": "visa",
+      "idx": 2,
+      "category": "cashew",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        93,
+        73
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.158919,
+        0.314098
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": 1
+    },
+    "visa::pcb4::VisA/pcb4/test/bad/035.JPG": {
+      "dataset": "visa",
+      "idx": 10,
+      "category": "pcb4",
+      "num_gt_components": 6,
+      "comp_areas_px": [
+        387,
+        241,
+        120,
+        101,
+        87,
+        24
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.398914,
+        0.460288,
+        0.201114,
+        0.22037,
+        0.267926,
+        0.26459
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": 1
+    },
+    "visa::pcb1::VisA/pcb1/test/bad/049.JPG": {
+      "dataset": "visa",
+      "idx": 18,
+      "category": "pcb1",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        122,
+        110,
+        96,
+        96
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.17691,
+        0.170764,
+        0.20554,
+        0.173244
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 2,
+      "largest_equals_hottest": false,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "visa::chewinggum::VisA/chewinggum/test/bad/044.JPG": {
+      "dataset": "visa",
+      "idx": 26,
+      "category": "chewinggum",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        2086,
+        48,
+        25
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.342193,
+        0.263937,
+        0.232121
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::candle::VisA/candle/test/bad/010.JPG": {
+      "dataset": "visa",
+      "idx": 34,
+      "category": "candle",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        105,
+        100
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.247843,
+        0.291016
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "visa::pcb3::VisA/pcb3/test/bad/025.JPG": {
+      "dataset": "visa",
+      "idx": 42,
+      "category": "pcb3",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        256,
+        25,
+        22,
+        18
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.345808,
+        0.290971,
+        0.213727,
+        0.235364
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::pcb1::VisA/pcb1/test/bad/027.JPG": {
+      "dataset": "visa",
+      "idx": 50,
+      "category": "pcb1",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        91,
+        27,
+        20
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.305109,
+        0.289869,
+        0.21288
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": false,
+      "base_has_box": false,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": null
+    },
+    "visa::chewinggum::VisA/chewinggum/test/bad/064.JPG": {
+      "dataset": "visa",
+      "idx": 58,
+      "category": "chewinggum",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        775,
+        56,
+        18
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.446699,
+        0.353746,
+        0.32785
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::metal_nut::MVTec-AD/metal_nut/test/color/003.png": {
+      "dataset": "mvtec_ad",
+      "idx": 7,
+      "category": "metal_nut",
+      "num_gt_components": 7,
+      "comp_areas_px": [
+        76,
+        58,
+        45,
+        43,
+        37,
+        27,
+        23
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.442195,
+        0.415907,
+        0.402408,
+        0.458554,
+        0.407242,
+        0.441912,
+        0.39382
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 3
+    },
+    "mvtec_ad::bottle::MVTec-AD/bottle/test/broken_small/004.png": {
+      "dataset": "mvtec_ad",
+      "idx": 15,
+      "category": "bottle",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        2032,
+        73
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.427762,
+        0.325697
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::pill::MVTec-AD/pill/test/combined/004.png": {
+      "dataset": "mvtec_ad",
+      "idx": 23,
+      "category": "pill",
+      "num_gt_components": 7,
+      "comp_areas_px": [
+        495,
+        365,
+        30,
+        29,
+        23,
+        17,
+        16
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.340348,
+        0.359791,
+        0.260588,
+        0.269178,
+        0.242141,
+        0.283783,
+        0.244881
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::cable::MVTec-AD/cable/test/combined/002.png": {
+      "dataset": "mvtec_ad",
+      "idx": 31,
+      "category": "cable",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        1086,
+        249,
+        70,
+        62,
+        27
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.405833,
+        0.390866,
+        0.383864,
+        0.422389,
+        0.426906
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 4,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::screw::MVTec-AD/screw/test/manipulated_front/008.png": {
+      "dataset": "mvtec_ad",
+      "idx": 39,
+      "category": "screw",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        202,
+        30
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.36364,
+        0.402981
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::carpet::MVTec-AD/carpet/test/metal_contamination/002.png": {
+      "dataset": "mvtec_ad",
+      "idx": 47,
+      "category": "carpet",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        215,
+        160
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.527937,
+        0.536113
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "mvtec_ad::toothbrush::MVTec-AD/toothbrush/test/defective/009.png": {
+      "dataset": "mvtec_ad",
+      "idx": 55,
+      "category": "toothbrush",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        96,
+        61,
+        59,
+        43
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.417961,
+        0.411114,
+        0.445625,
+        0.464818
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::chewinggum::VisA/chewinggum/test/bad/032.JPG": {
+      "dataset": "visa",
+      "idx": 3,
+      "category": "chewinggum",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        94,
+        70,
+        65,
+        23
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.16567,
+        0.152087,
+        0.162915,
+        0.137891
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": false,
+      "base_has_box": true,
+      "champ_target_comp_idx": null,
+      "base_target_comp_idx": 2
+    },
+    "visa::pipe_fryum::VisA/pipe_fryum/test/bad/078.JPG": {
+      "dataset": "visa",
+      "idx": 11,
+      "category": "pipe_fryum",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        120,
+        38,
+        25,
+        19
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.390284,
+        0.306011,
+        0.347749,
+        0.265319
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    },
+    "visa::pcb2::VisA/pcb2/test/bad/046.JPG": {
+      "dataset": "visa",
+      "idx": 19,
+      "category": "pcb2",
+      "num_gt_components": 11,
+      "comp_areas_px": [
+        969,
+        723,
+        45,
+        43,
+        40,
+        37,
+        34,
+        34,
+        32,
+        28,
+        27
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.35757,
+        0.378397,
+        0.346463,
+        0.371474,
+        0.363834,
+        0.37334,
+        0.364983,
+        0.378421,
+        0.356586,
+        0.312251,
+        0.332411
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 7,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 9,
+      "base_target_comp_idx": null
+    },
+    "visa::fryum::VisA/fryum/test/bad/005.JPG": {
+      "dataset": "visa",
+      "idx": 27,
+      "category": "fryum",
+      "num_gt_components": 4,
+      "comp_areas_px": [
+        333,
+        269,
+        194,
+        27
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.354337,
+        0.412797,
+        0.296045,
+        0.412144
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": 1
+    },
+    "visa::capsules::VisA/capsules/test/bad/050.JPG": {
+      "dataset": "visa",
+      "idx": 35,
+      "category": "capsules",
+      "num_gt_components": 2,
+      "comp_areas_px": [
+        143,
+        111
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.402859,
+        0.47057
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 1,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 1,
+      "base_target_comp_idx": null
+    },
+    "visa::pcb4::VisA/pcb4/test/bad/024.JPG": {
+      "dataset": "visa",
+      "idx": 43,
+      "category": "pcb4",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        217,
+        127,
+        93,
+        90,
+        42
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.342194,
+        0.31442,
+        0.428956,
+        0.30485,
+        0.243634
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 2,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 2,
+      "base_target_comp_idx": null
+    },
+    "visa::pcb2::VisA/pcb2/test/bad/043.JPG": {
+      "dataset": "visa",
+      "idx": 51,
+      "category": "pcb2",
+      "num_gt_components": 5,
+      "comp_areas_px": [
+        266,
+        126,
+        122,
+        29,
+        20
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.29795,
+        0.301666,
+        0.291,
+        0.332136,
+        0.236672
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 3,
+      "largest_equals_hottest": false,
+      "champ_has_box": true,
+      "base_has_box": false,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": null
+    },
+    "visa::fryum::VisA/fryum/test/bad/006.JPG": {
+      "dataset": "visa",
+      "idx": 59,
+      "category": "fryum",
+      "num_gt_components": 3,
+      "comp_areas_px": [
+        574,
+        76,
+        54
+      ],
+      "comp_preedit_dinov2_scores": [
+        0.371735,
+        0.322863,
+        0.267134
+      ],
+      "largest_gt_comp_idx": 0,
+      "hottest_preedit_comp_idx": 0,
+      "largest_equals_hottest": true,
+      "champ_has_box": true,
+      "base_has_box": true,
+      "champ_target_comp_idx": 0,
+      "base_target_comp_idx": 0
+    }
+  }
+}

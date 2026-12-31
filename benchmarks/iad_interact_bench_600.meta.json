@@ -1,0 +1,23 @@
+{
+  "out_jsonl": "datasets/interact_bench_600/iad_interact_bench_600.jsonl",
+  "total_episodes": 600,
+  "per_dataset_counts": {
+    "mvtec_ad": 150,
+    "visa": 150,
+    "mvtec_loco": 150,
+    "goodsad": 150
+  },
+  "workflow_counts": {
+    "workflow_a_inspect_followup": 148,
+    "workflow_b_localize_repair": 148,
+    "workflow_c_verify_inject": 148,
+    "workflow_d_freeform_routing": 156
+  },
+  "expected_action_counts": {
+    "NONE": 224,
+    "REPAIR": 188,
+    "INJECT": 188
+  },
+  "model_input_task_flag_exposed": false,
+  "elapsed_s": 25.18
+}
