@@ -250,26 +250,26 @@
           <div class="studio-module-head">
             <div>
               <div class="studio-module-num">Instrument 01 &middot; Pixel-Aligned Visual Comparison</div>
-              <h3 class="studio-module-title">Inspect the changes</h3>
+              <h3 class="studio-module-title">Detection and editing limits</h3>
               <p class="studio-module-sub">Compare the same region side by side, or drag the divider to inspect the full image.</p>
             </div>
             <div class="studio-pills" role="tablist" aria-label="Before and after real case selector">
-              <button class="studio-pill ba-case-btn active" type="button" role="tab" aria-selected="true" data-ba-case="wood_repair">1. Selective Repair (Wood)</button>
-              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="metalnut_synth">2. Target-Free Synthesis</button>
-              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="bottle_detect">3. Pixel Detection Map</button>
-              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="hazelnut_repair">4. Hazelnut Shell Repair</button>
+              <button class="studio-pill ba-case-btn active" type="button" role="tab" aria-selected="true" data-ba-case="bottle_detect">Bottle · Detection</button>
+              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="wood_repair">Wood · Selectivity</button>
+              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="metalnut_synth">Metal nut · Contrast</button>
+              <button class="studio-pill ba-case-btn" type="button" role="tab" aria-selected="false" data-ba-case="hazelnut_repair">Hazelnut · Texture</button>
             </div>
           </div>
 
           <div class="ba-layout">
             <div class="ba-stage-wrap">
               <div id="ba-viewport" class="ba-viewport" role="slider" tabindex="0" aria-label="Before and After split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52">
-                <img id="ba-img-before" class="ba-img" src="static/images/interactive/slider_repair_wood_before.png" alt="Before image: held-out industrial sample input" />
+                <img id="ba-img-before" class="ba-img" src="static/images/interactive/slider_detect_bottle_before.png" alt="Before image: held-out industrial sample input" />
                 <div id="ba-after-layer" class="ba-after-layer">
-                  <img id="ba-img-after" class="ba-img" src="static/images/interactive/slider_repair_wood_after.png" alt="After image: UniFlow-IAD output" />
+                  <img id="ba-img-after" class="ba-img" src="static/images/interactive/slider_detect_bottle_after.png" alt="After image: UniFlow-IAD output" />
                 </div>
                 <span id="ba-label-left" class="ba-badge left">Before: Input</span>
-                <span id="ba-label-right" class="ba-badge right">After: Selective Repair</span>
+                <span id="ba-label-right" class="ba-badge right">Anomaly map</span>
                 <div id="ba-divider" class="ba-divider"></div>
                 <div id="ba-handle" class="ba-handle" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>
@@ -283,9 +283,9 @@
 
             <div class="ba-info-panel">
               <div>
-                <div id="ba-case-kicker" class="ba-case-kicker">MVTec-AD / wood &middot; Multi-Defect (K = 5)</div>
-                <h4 id="ba-case-title" class="ba-case-title">Repair one of five defects</h4>
-                <p id="ba-case-desc" class="ba-case-desc">Compare the left scratch with the four marks outside the repair region.</p>
+                <div id="ba-case-kicker" class="ba-case-kicker">MVTec-AD / bottle</div>
+                <h4 id="ba-case-title" class="ba-case-title">Locate the broken rim</h4>
+                <p id="ba-case-desc" class="ba-case-desc">Compare the broken rim with the predicted anomaly map.</p>
               </div>
               <div class="ba-pair">
                 <figure><div><img id="detail-a" alt="Input detail" /></div><figcaption>Input</figcaption></figure>

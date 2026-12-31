@@ -208,8 +208,8 @@
       leftLabel: "Before: Multi-Defect Input",
       rightLabel: "After: Selective Repair",
       kicker: "MVTec-AD / wood · Multi-Defect (K = 5)",
-      title: "Repair one of five defects",
-      desc: "The close-ups show the scratch near the left edge. Use the full image to check whether the other four marks remain.",
+      title: "One scratch removed, softer grain",
+      desc: "Only the first predicted box is edited. The four other marks remain by design. Inside the box, the grain looks smoother than the surrounding wood.",
       detail: ["Repair", 4, 0, 23],
       defaultPos: 35,
     },
@@ -219,8 +219,8 @@
       leftLabel: "Before: Normal Metal Nut",
       rightLabel: "After: Feathered In-ODE Defect",
       kicker: "MVTec-AD / metal_nut · Target-Free Synthesis",
-      title: "Synthesize surface defects",
-      desc: "Compare the four light spots on the metal surface with the texture of the original nut.",
+      title: "Overly bright synthetic spots",
+      desc: "The four spots stand out sharply against the metal. Their similar brightness and pale interiors make them look painted on.",
       detail: ["Synthesis", 1, 0, 0],
       defaultPos: 50,
     },
@@ -241,8 +241,8 @@
       leftLabel: "Before: Cracked Shell",
       rightLabel: "After: Localized Box Repair",
       kicker: "MVTec-AD / hazelnut · Multi-Defect (K = 4)",
-      title: "Repair a shell crack",
-      desc: "Follow the diagonal crack across the shell and compare the direction of the grain after repair.",
+      title: "Visible patch after repair",
+      desc: "The crack disappears, but a smooth patch interrupts the shell texture. Its straight left edge is especially visible near the base.",
       detail: ["Repair", 2, 8, 13],
       defaultPos: 64,
     },
@@ -354,7 +354,7 @@
   baPresetBtns.forEach((btn) => {
     btn.addEventListener("click", () => setSliderPosition(parseFloat(btn.dataset.baPos || "50")));
   });
-  loadBACase("wood_repair");
+  loadBACase("bottle_detect");
 
   /* ========================================================================
      7. INSTRUMENT 02: Multi-Turn Inspection & Dual-Gate Playground
