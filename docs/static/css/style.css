@@ -2599,3 +2599,11 @@ html[data-theme="dark"] .gallery-tab-btn.active {
   .mechanism-card { padding: 20px 18px; }
   .copy-btn { position: static; margin-bottom: 12px; }
 }
+
+.ba-viewport { max-height:none; max-width:512px; align-self:center }
+.ba-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.ba-pair figure { margin:0 }
+.ba-pair figure > div { position:relative; aspect-ratio:1; overflow:hidden; border-radius:9px }
+.ba-pair img { position:absolute; width:var(--size); max-width:none; height:auto; left:var(--x); top:var(--y) }
+.ba-pair figcaption { text-align:center; padding-top:7px; font-size:13px; color:var(--studio-ink-2) }
+@media (max-width: 640px) { .ba-info-panel { order:-1; padding:14px } }

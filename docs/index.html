@@ -250,8 +250,8 @@
           <div class="studio-module-head">
             <div>
               <div class="studio-module-num">Instrument 01 &middot; Pixel-Aligned Visual Comparison</div>
-              <h3 class="studio-module-title">Interactive Before / After Drag Slider</h3>
-              <p class="studio-module-sub">Drag the copper handle, swipe on touch screens, or use Left/Right arrow keys to compare pixel-registered inputs and outputs.</p>
+              <h3 class="studio-module-title">Inspect the changes</h3>
+              <p class="studio-module-sub">Compare the same region side by side, or drag the divider to inspect the full image.</p>
             </div>
             <div class="studio-pills" role="tablist" aria-label="Before and after real case selector">
               <button class="studio-pill ba-case-btn active" type="button" role="tab" aria-selected="true" data-ba-case="wood_repair">1. Selective Repair (Wood)</button>
@@ -284,37 +284,19 @@
             <div class="ba-info-panel">
               <div>
                 <div id="ba-case-kicker" class="ba-case-kicker">MVTec-AD / wood &middot; Multi-Defect (K = 5)</div>
-                <h4 id="ba-case-title" class="ba-case-title">Selective Multi-Defect Repair (Target Box Only)</h4>
-                <p id="ba-case-desc" class="ba-case-desc">
-                  Using only its own first predicted box (no ground-truth mask), UniFlow-IAD executes a 20-step cosine-feathered ODE that cleanly heals the left surface defect while leaving the other four wood defects and surrounding grain pixel-intact.
-                </p>
+                <h4 id="ba-case-title" class="ba-case-title">Repair one of five defects</h4>
+                <p id="ba-case-desc" class="ba-case-desc">Compare the left scratch with the four marks outside the repair region.</p>
               </div>
-
-              <div id="ba-metrics-grid" class="ba-metrics-grid">
-                <div class="ba-stat">
-                  <div class="ba-stat-label">Target Suppression</div>
-                  <div class="ba-stat-val copper">+11.24 pp</div>
-                </div>
-                <div class="ba-stat">
-                  <div class="ba-stat-label">Non-Target Retention</div>
-                  <div class="ba-stat-val emerald">97.25%</div>
-                </div>
-                <div class="ba-stat">
-                  <div class="ba-stat-label">Exterior PSNR</div>
-                  <div class="ba-stat-val steel">51.2 dB</div>
-                </div>
-                <div class="ba-stat">
-                  <div class="ba-stat-label">Box Hit Rate (N=120)</div>
-                  <div class="ba-stat-val">85.0%</div>
-                </div>
+              <div class="ba-pair">
+                <figure><div><img id="detail-a" alt="Input detail" /></div><figcaption>Input</figcaption></figure>
+                <figure><div><img id="detail-b" alt="Output detail" /></div><figcaption id="detail-label">Repair</figcaption></figure>
               </div>
-
               <div>
-                <div class="ba-stat-label" style="margin-bottom: 8px;">Quick Split Presets</div>
+                <div class="ba-stat-label" style="margin-bottom: 8px;">Full image</div>
                 <div class="ba-quick-presets">
-                  <button class="ba-preset-btn" type="button" data-ba-pos="12">Show After (12%)</button>
+                  <button class="ba-preset-btn" type="button" data-ba-pos="0">Output</button>
                   <button class="ba-preset-btn" type="button" data-ba-pos="50">Split 50%</button>
-                  <button class="ba-preset-btn" type="button" data-ba-pos="88">Show Before (88%)</button>
+                  <button class="ba-preset-btn" type="button" data-ba-pos="100">Input</button>
                 </div>
               </div>
             </div>

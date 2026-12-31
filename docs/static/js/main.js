@@ -208,15 +208,10 @@
       leftLabel: "Before: Multi-Defect Input",
       rightLabel: "After: Selective Repair",
       kicker: "MVTec-AD / wood · Multi-Defect (K = 5)",
-      title: "Selective Multi-Defect Repair (Target Box Only)",
-      desc: "Using only its own first predicted box (no ground-truth mask), UniFlow-IAD executes a 20-step cosine-feathered ODE that cleanly heals the left surface defect while leaving the other four wood defects and surrounding grain pixel-intact.",
-      stats: [
-        { label: "Target Suppression", val: "+11.24 pp", cls: "copper" },
-        { label: "Non-Target Retention", val: "97.25%", cls: "emerald" },
-        { label: "Exterior PSNR", val: "51.2 dB", cls: "steel" },
-        { label: "Box Hit Rate (N=120)", val: "85.0%", cls: "" },
-      ],
-      defaultPos: 14,
+      title: "Repair one of five defects",
+      desc: "The close-ups show the scratch near the left edge. Use the full image to check whether the other four marks remain.",
+      detail: ["Repair", 4, 0, 23],
+      defaultPos: 35,
     },
     metalnut_synth: {
       before: "static/images/interactive/slider_synth_metalnut_before.png",
@@ -224,14 +219,9 @@
       leftLabel: "Before: Normal Metal Nut",
       rightLabel: "After: Feathered In-ODE Defect",
       kicker: "MVTec-AD / metal_nut · Target-Free Synthesis",
-      title: "Target-Free Defect Synthesis (4-px Feathered In-ODE)",
-      desc: "Synthesizes realistic localized surface blemishes on an unseen target category without target-domain fine-tuning. Exterior metal geometry stays locked while downstream ResNet18-UNet detection improves by +8.0 pp P-AP and +12.1 pp I-AUC over AnomalyAny.",
-      stats: [
-        { label: "Synthesis Runtime", val: "1.94 s", cls: "copper" },
-        { label: "Speedup vs AnomalyAny", val: "44.9×", cls: "emerald" },
-        { label: "MVTec U-13 I-AUC", val: "83.37%", cls: "steel" },
-        { label: "MVTec U-13 P-AP", val: "25.36%", cls: "" },
-      ],
+      title: "Synthesize surface defects",
+      desc: "Compare the four light spots on the metal surface with the texture of the original nut.",
+      detail: ["Synthesis", 1, 0, 0],
       defaultPos: 50,
     },
     bottle_detect: {
@@ -240,14 +230,9 @@
       leftLabel: "Before: Broken Rim Query",
       rightLabel: "After: CGF + DINOv2-L Map",
       kicker: "MVTec-AD / bottle · 4-Shot Pre-Edit Detection",
-      title: "Pre-Edit Counterfactual Pixel Anomaly Detection",
-      desc: "Contrasting paired repair and preserve velocities under matched normal references yields a sharp pixel anomaly map without editing the image first. Fusing CGF with DINOv2-L cleanly isolates the shattered glass rim along the right arc.",
-      stats: [
-        { label: "4-Suite Gated I-AUROC", val: "82.28%", cls: "copper" },
-        { label: "Additive Pixel AP", val: "36.20%", cls: "emerald" },
-        { label: "4-Suite PRO@30", val: "81.50%", cls: "steel" },
-        { label: "Native G+U (0 Ext.)", val: "79.48%", cls: "" },
-      ],
+      title: "Locate the broken rim",
+      desc: "Compare the damaged right edge with the response of the fused CGF + DINOv2-L map. The map is a prediction, not a reference mask.",
+      detail: ["Anomaly map", 1, 0, 0],
       defaultPos: 50,
     },
     hazelnut_repair: {
@@ -256,15 +241,10 @@
       leftLabel: "Before: Cracked Shell",
       rightLabel: "After: Localized Box Repair",
       kicker: "MVTec-AD / hazelnut · Multi-Defect (K = 4)",
-      title: "Hazelnut Localized Shell Repair (Seamless Ridge Continuity)",
-      desc: "Inside the model's autonomous bounding box, the 20-step rectified-flow ODE reconstructs natural curved hazelnut shell striations across the crack without blurring the background or disturbing adjacent regions.",
-      stats: [
-        { label: "Exterior PSNR", val: "51.0 dB", cls: "copper" },
-        { label: "Non-Target Retention", val: "97.25%", cls: "emerald" },
-        { label: "Valid-Box Mean PSNR", val: "45.74 dB", cls: "steel" },
-        { label: "Stage-2 Gen Drift", val: "max|Δ| = 0", cls: "" },
-      ],
-      defaultPos: 40,
+      title: "Repair a shell crack",
+      desc: "Follow the diagonal crack across the shell and compare the direction of the grain after repair.",
+      detail: ["Repair", 2, 8, 13],
+      defaultPos: 64,
     },
   };
 
@@ -280,7 +260,7 @@
   const baKicker = document.getElementById("ba-case-kicker");
   const baTitle = document.getElementById("ba-case-title");
   const baDesc = document.getElementById("ba-case-desc");
-  const baStatsGrid = document.getElementById("ba-metrics-grid");
+  const pair = document.querySelector(".ba-pair");
   const baCaseBtns = Array.from(document.querySelectorAll(".ba-case-btn"));
   const baPresetBtns = Array.from(document.querySelectorAll(".ba-preset-btn"));
 
@@ -312,14 +292,13 @@
     if (baKicker) baKicker.textContent = cfg.kicker;
     if (baTitle) baTitle.textContent = cfg.title;
     if (baDesc) baDesc.textContent = cfg.desc;
-    if (baStatsGrid) {
-      baStatsGrid.innerHTML = cfg.stats
-        .map(
-          (s) =>
-            `<div class="ba-stat"><div class="ba-stat-label">${s.label}</div><div class="ba-stat-val ${s.cls}">${s.val}</div></div>`
-        )
-        .join("");
-    }
+    const [label, scale, x, y] = cfg.detail;
+    pair.style.setProperty("--size", (scale * 100) + "%");
+    pair.style.setProperty("--x", (-x * scale) + "%");
+    pair.style.setProperty("--y", (-y * scale) + "%");
+    document.getElementById("detail-label").textContent = label;
+    document.getElementById("detail-a").src = cfg.before;
+    document.getElementById("detail-b").src = cfg.after;
     setSliderPosition(cfg.defaultPos);
   }
 
