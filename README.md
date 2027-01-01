@@ -19,6 +19,8 @@
 </p>
 
 <p>
+<a href="https://arxiv.org/abs/2612.50087"><img src="assets/nav/arxiv.svg" alt="arXiv:2612.50087" height="38"></a>
+&nbsp;
 <a href="https://chihaya-anon-chan.github.io/UniFlow-IAD/"><img src="assets/nav/project.svg" alt="Project page" height="38"></a>
 &nbsp;
 <a href="https://huggingface.co/ANONTOKYOInc/UniFlow-IAD"><img src="assets/nav/model.svg" alt="Weights" height="38"></a>
@@ -302,11 +304,14 @@ UniFlow-IAD/
 If you find **UniFlow-IAD** useful in your research, please consider citing:
 
 ```bibtex
-@article{zheng2026uniflowiad,
-  title   = {UniFlow-IAD: A Unified Multimodal Model for Industrial Anomaly Detection, Grounding, and Generation},
-  author  = {Zheng, Haoyu and Zhu, Jiaqi and Zhang, Wenqiao and Li, Juncheng and Xiao, Jun and Zhuang, Yueting},
-  journal = {arXiv preprint},
-  year    = {2026}
+@misc{zheng2026uniflowiadunifiedmultimodalmodel,
+  title         = {UniFlow-IAD: A Unified Multimodal Model for Industrial Anomaly Detection, Grounding, and Generation},
+  author        = {Haoyu Zheng and Jiaqi Zhu and Wenqiao Zhang and Juncheng Li and Jun Xiao and Yueting Zhuang},
+  year          = {2026},
+  eprint        = {2612.50087},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.50087}
 }
 ```
 

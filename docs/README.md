@@ -1,7 +1,7 @@
 <div align="center">
 <img src="../assets/uniflow.svg" width="100%" alt="UniFlow-IAD"/>
 
-**[Code](../)　·　[Model](https://huggingface.co/ANONTOKYOInc/UniFlow-IAD)　·　[Dataset](https://huggingface.co/datasets/ANONTOKYOInc/UniFlow-IAD-Data)**
+**[arXiv](https://arxiv.org/abs/2612.50087)　·　[PDF](https://arxiv.org/pdf/2612.50087)　·　[Code](../)　·　[Model](https://huggingface.co/ANONTOKYOInc/UniFlow-IAD)　·　[Dataset](https://huggingface.co/datasets/ANONTOKYOInc/UniFlow-IAD-Data)**
 </div>
 
 # Inspection and editing with one checkpoint
